@@ -1,0 +1,31 @@
+.water-card { margin-top: 16px; }
+.water-fields { display: grid; grid-template-columns: repeat(auto-fit,minmax(185px,1fr)); gap: 12px 16px; }
+.water-field { display: grid; align-content: start; gap: 4px; color: #49646b; font-size: 12px; }
+.water-field input, .water-field select {
+  min-width: 0;
+  border: 1px solid #cbd9db;
+  border-radius: 4px;
+  background: white;
+  padding: 8px;
+  color: #203640;
+  font: inherit;
+}
+.water-table input { min-width: 68px; max-width: 105px; }
+.water-table td, .water-table th { white-space: nowrap; }
+.water-table .mean { color: var(--teal); background: #eef7f4; font-weight: 700; }
+.water-summary { margin-top: 16px; }
+.water-error { color: var(--red); }
+.water-target-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 12px; }
+.water-target-card { border: 1px solid var(--line); border-radius: 6px; padding: 14px; }
+.water-target-card .water-field { margin-bottom: 10px; }
+.water-target-card h3 { margin: 0 0 8px; }
+.water-toolbar { display:flex; gap: 10px; flex-wrap:wrap; align-items: center; }
+.water-picks { margin-bottom: 16px; }
+.water-print-note { padding: 12px 0; }
+#water-feedback:empty, #water-issues:empty { display: none; }
+#water-feedback { margin-top:12px; white-space:pre-line; }
+@media print {
+  .water-print-note { display:none; }
+  .water-preview .print-sheet { zoom:.92; break-inside:avoid; }
+  .water-preview .print-sheet:last-child { break-after:auto; }
+}

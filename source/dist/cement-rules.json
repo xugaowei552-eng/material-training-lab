@@ -1,0 +1,883 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-25",
+  "purpose": "水泥培训模拟：正向计算与反向生成的依据数据；原始记录和训练结果均应保留模拟标识。",
+  "scope": [
+    "标准稠度用水量",
+    "初凝时间",
+    "终凝时间",
+    "雷氏法安定性",
+    "筛析细度",
+    "密度",
+    "胶砂流动度",
+    "勃氏比表面积"
+  ],
+  "sources": {
+    "samr1346": {
+      "type": "official_metadata",
+      "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=67837B5421FD881759FAC6D2C89C7C91",
+      "note": "官方题录核实现行状态；采标版权限制，不提供全文。"
+    },
+    "samr175": {
+      "type": "official_metadata",
+      "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=5929251A9CAE62383D664FA99230B82E"
+    },
+    "samr208": {
+      "type": "official_metadata",
+      "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=3B5BDF6F03AAA464C04B10CFE2C43319"
+    },
+    "samr2419": {
+      "type": "official_metadata",
+      "url": "https://openstd.samr.gov.cn/bzgk/std/std_list?p.p1=0&p.p2=GB%2FT2419-&p.p90=circulation_date&p.p91=desc"
+    },
+    "samr8074": {
+      "type": "official_metadata",
+      "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=CF7AC64C96F85D758B970C5786ED1879"
+    },
+    "samr1345": {
+      "type": "official_metadata",
+      "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=3577EF3E886BA3C638533734C1C97EEB"
+    },
+    "shandong2025": {
+      "type": "official_training_questionbank",
+      "url": "https://jtt.shandong.gov.cn/jssc/jsp/ewebeditor/uploadfile/20250717154713703002.pdf",
+      "localFile": "/workspace/cement-research/2025-shandong-questionbank.pdf",
+      "locator": "题301、302、303，判断题7",
+      "note": "交叉印证1346新版1min操作、终凝双判据、初凝立即确认、安定性均值精度与判定。"
+    },
+    "text1346": {
+      "type": "public_transcription",
+      "url": "https://www.gb-gbt.com/PDF/Chinese.aspx/GBT1346-2024",
+      "localFile": "/workspace/cement-research/GBT1346-2024.txt",
+      "note": "非官方全文门户。条款完整转录；关键新版规则已用山东省交通运输厅公开题库交叉核对。"
+    },
+    "text175": {
+      "type": "public_transcription",
+      "url": "https://www.gb-gbt.com/PDF/Chinese.aspx/GB175-2023",
+      "localFile": "/workspace/cement-research/GB175-2023.txt"
+    },
+    "beijing385": {
+      "type": "official_local_standard",
+      "url": "https://bzh.scjgj.beijing.gov.cn/bzh/apifile/file/2024/20240925/3ea64d5e-0c16-43f1-a81f-c592a7b60d7f.pdf",
+      "locator": "DB11/T385—2024条文说明4.2.4",
+      "note": "交叉印证GB175—2023其他水泥45μm筛余不低于5%。"
+    },
+    "text208": {
+      "type": "public_transcription_and_page_images",
+      "url": "https://www.bzxz.net/bzxz/157446.html",
+      "localFile": "/workspace/cement-research/GBT208-2014.txt"
+    },
+    "scan2419": {
+      "type": "original_standard_scan_public_mirror",
+      "url": "https://qn1-next.xuetangonline.com/16831891441071.pdf",
+      "localFile": "/workspace/cement-research/GBT2419-2005.pdf",
+      "note": "高校教学平台公开的原标准扫描件，非官方发布域名。"
+    },
+    "scan8074": {
+      "type": "original_standard_pdf_public_mirror",
+      "url": "https://img1.goepe.com/2026041/0_1775185316_3526.pdf",
+      "localFile": "/workspace/cement-research/GBT8074-2008.pdf",
+      "note": "读原标准页面、公式及附录B原图；镜像非官方发布域名。"
+    },
+    "draft1345": {
+      "type": "public_english_draft_transcription",
+      "url": "https://www.chinesestandard.net/PDF/English.aspx/GBT1345-2026",
+      "locator": "7.1、7.2.1、7.2.2、7.2.3；6.1.2、6.2.2",
+      "note": "网页明确标注Draft；不是正式中文原版。2026细度条款仅作有来源的暂用规则，不得称官方全文逐字核实。公式图片不能由该转录纯文本完整读取。"
+    },
+    "partialChinese1345": {
+      "type": "public_chinese_partial_preview",
+      "url": "https://www.guifanku.com/d1f851e6e0cc600b2b7caf9e654dcd06.html",
+      "locator": "前言及5.1以前",
+      "note": "只能核读前文。前言确述7.1结果位数和7.2结果处理发生更改，未在此公开页面读到第7章原文。"
+    },
+    "certificate": {
+      "type": "user_supplied_certificate_photo",
+      "identifier": "FWZC-2026050024",
+      "note": "主代理读取用户上传照片所提供参数；温度20.3℃为旁边手写读数，允许编辑；此研究代理未独立重读照片。"
+    },
+    "userApproved": {
+      "type": "user_configuration",
+      "note": "用户批准的培训生成经验与项目控制值，不作为标准硬性规定。"
+    },
+    "finenessChinesePublicTranscription": {
+      "url": "https://www.renrendoc.com/paper/541452447.html",
+      "type": "public_chinese_transcription",
+      "note": "主代理公开中文转录交叉核对7.1/7.2.2/7.2.3：结果0.01%；80μm差0.20、45μm差0.50个百分点；非官方原页，仍保留原版图像待核标记。"
+    }
+  },
+  "sourcePolicy": {
+    "currentMethodPriority": "用户2026新Excel模板依据优先；2026-07历史PDF细度使用1345—2005在当时有效，不用于覆盖2026版规则。",
+    "metadataIsNotFullTextVerification": true,
+    "normativeVsTraining": "normative为方法/判定条文；trainingSettings为用户批准的生成习惯或项目控制；softwareConventions为实现约定。",
+    "unverifiedMustRemainExplicit": true
+  },
+  "standards": {
+    "consistencySettingSoundness": {
+      "code": "GB/T 1346—2024",
+      "status": "现行",
+      "issued": "2024-12-31",
+      "implemented": "2025-07-01",
+      "replaces": "GB/T 1346—2011",
+      "source": "samr1346"
+    },
+    "product": {
+      "code": "GB 175—2023",
+      "status": "现行",
+      "issued": "2023-11-27",
+      "implemented": "2024-06-01",
+      "source": "samr175"
+    },
+    "density": {
+      "code": "GB/T 208—2014",
+      "status": "现行",
+      "implemented": "2014-12-01",
+      "source": "samr208"
+    },
+    "flow": {
+      "code": "GB/T 2419—2005",
+      "status": "现行",
+      "source": "samr2419"
+    },
+    "specificSurface": {
+      "code": "GB/T 8074—2008",
+      "status": "现行",
+      "implemented": "2008-08-01",
+      "source": "samr8074"
+    },
+    "fineness": {
+      "code": "GB/T 1345—2026",
+      "status": "现行",
+      "issued": "2026-05-25",
+      "implemented": "2026-09-01",
+      "replaces": "GB/T 1345—2005",
+      "source": "samr1345",
+      "fullChineseChapter7Verified": false
+    }
+  },
+  "cementTypes": {
+    "defaultSelections": [
+      {
+        "code": "P·O",
+        "grade": "42.5"
+      },
+      {
+        "code": "P·II",
+        "grade": "52.5"
+      }
+    ],
+    "allowed": [
+      {
+        "code": "P·I",
+        "name": "Ⅰ型硅酸盐水泥",
+        "grades": [
+          "42.5",
+          "42.5R",
+          "52.5",
+          "52.5R",
+          "62.5",
+          "62.5R"
+        ],
+        "initialMinMinutes": 45,
+        "finalMaxMinutes": 390,
+        "finenessMetric": "specificSurface",
+        "surfaceMinM2Kg": 300,
+        "surfaceMaxM2Kg": 400,
+        "defaultBedPorosity": 0.5
+      },
+      {
+        "code": "P·II",
+        "name": "Ⅱ型硅酸盐水泥",
+        "grades": [
+          "42.5",
+          "42.5R",
+          "52.5",
+          "52.5R",
+          "62.5",
+          "62.5R"
+        ],
+        "initialMinMinutes": 45,
+        "finalMaxMinutes": 390,
+        "finenessMetric": "specificSurface",
+        "surfaceMinM2Kg": 300,
+        "surfaceMaxM2Kg": 400,
+        "defaultBedPorosity": 0.5
+      },
+      {
+        "code": "P·O",
+        "name": "普通硅酸盐水泥",
+        "grades": [
+          "42.5",
+          "42.5R",
+          "52.5",
+          "52.5R",
+          "62.5",
+          "62.5R"
+        ],
+        "initialMinMinutes": 45,
+        "finalMaxMinutes": 600,
+        "finenessMetric": "retained45um",
+        "retained45MinPercent": 5.0,
+        "defaultBedPorosity": 0.53
+      }
+    ],
+    "sources": [
+      {
+        "id": "text175",
+        "clauses": [
+          "6.1",
+          "7.4.1",
+          "7.4.2.1",
+          "7.4.4",
+          "8.6"
+        ]
+      },
+      {
+        "id": "beijing385",
+        "clauses": [
+          "条文说明4.2.4"
+        ]
+      },
+      {
+        "id": "scan8074",
+        "clauses": [
+          "7.3"
+        ]
+      }
+    ],
+    "notes": [
+      "45μm筛余5%是下限，不能写成≤5%。",
+      "GB175允许买方特殊细度要求由买卖双方协商；项目特别限值应单独标记。",
+      "本模块只判所选检测项目，不输出未覆盖强度、化学等全项目的整批水泥合格结论。",
+      "标准稠度用水量、密度和一般流动度无GB175全品种统一合格限。"
+    ]
+  },
+  "consistency": {
+    "method": "试杆法（基准法）",
+    "basis": "GB/T 1346—2024 8.2、8.3",
+    "sourceIds": [
+      "text1346",
+      "shandong2025"
+    ],
+    "normative": {
+      "cementMassG": 500,
+      "cementMassToleranceG": 1,
+      "waterAccuracyGOrMl": 0.5,
+      "mixing": {
+        "lowSpeedSeconds": 120,
+        "pauseSeconds": 15,
+        "highSpeedSeconds": 120
+      },
+      "distanceToBasePassMm": {
+        "min": 5,
+        "max": 7,
+        "inclusive": true,
+        "nominal": 6
+      },
+      "reading": "试杆停止沉入或释放30s时记录试杆距底板距离。",
+      "operationsAfterMixMaxSeconds": 60,
+      "formula": "P = waterMassG / cementMassG * 100",
+      "newPasteForAdjustedWater": true
+    },
+    "precision": {
+      "cementDisplayDecimals": 1,
+      "waterDisplayDecimals": 1,
+      "waterStep": 0.5,
+      "resultDisplayDecimals": 1,
+      "resultUnit": "%",
+      "resultDecimalStatus": "模板显示约定；8.3未另列独立修约位数条款。500g与0.5g水量步距对应0.1个百分点。"
+    },
+    "trainingSettings": {
+      "source": "userApproved",
+      "trialsMin": 2,
+      "trialsMax": 4,
+      "preferredFirstWaterG": 130.0,
+      "preferredSecondWaterG": 135.0,
+      "laterPreferredStepG": 1.0,
+      "distanceDecreasePerAddedMlMm": [
+        1,
+        2
+      ],
+      "firstDistancePreferredMm": [
+        15,
+        25
+      ],
+      "dynamicStartingWaterAllowed": true,
+      "note": "当固定130/135与目标用水量冲突时按目标动态起步，保持2～4次；次数和线性经验均非标准要求。"
+    },
+    "physicalValidation": [
+      "waterMassG>0",
+      "成功试次distanceToBaseMm应在5～7mm。",
+      "若加水增多，反推的距底读数总体应下降，经验曲线不得导致先成功后继续取更大水量作结果。"
+    ]
+  },
+  "setting": {
+    "method": "维卡仪",
+    "basis": "GB/T 1346—2024 10.2～10.5",
+    "sourceIds": [
+      "text1346",
+      "shandong2025"
+    ],
+    "normative": {
+      "timeOrigin": "水泥全部加入水中的时刻。",
+      "initial": {
+        "readingMeaning": "试针距玻璃底板的距离，单位mm；不是试针沉入深度。",
+        "distanceToBasePassMm": {
+          "min": 3,
+          "max": 5,
+          "inclusive": true,
+          "nominal": 4
+        },
+        "nearEndMaxIntervalMinutes": 5,
+        "firstReadingAt30MinutesRequired": false,
+        "immediateConfirmationRequired": true,
+        "bothEndpointReadingsMustPass": true,
+        "reportEndpoint": "首次达到初凝状态并经立即复测确认的该时刻。"
+      },
+      "final": {
+        "invertSpecimenAfterInitial": true,
+        "nearEndMaxIntervalMinutes": 15,
+        "finalNeedlePenetrationMm": 0.5,
+        "annularAttachmentLeavesMark": false,
+        "initialNeedlePenetrationAtSmallEndMaxMm": 1,
+        "allCriteriaRequired": true,
+        "immediateConfirmationRequired": true,
+        "bothEndpointReadingsMustPass": true
+      },
+      "position": {
+        "distanceToMouldWallMinMm": 10,
+        "adjacentHolesDistanceMinMm": 5,
+        "endpointHoleDistanceFromCentreMinMm": 5
+      },
+      "elapsedTimeFormula": "elapsedMinutes = endpointTime - timeOrigin"
+    },
+    "precision": {
+      "elapsedTimeUnit": "min",
+      "elapsedDisplayDecimals": 0,
+      "elapsedDisplayStatus": "用户记录模板以分钟记录；此研究未另核到10章独立的时间修约条文。"
+    },
+    "trainingSettings": {
+      "source": "userApproved",
+      "firstMeasurementMinutes": 30,
+      "initialBeginFiveMinuteIntervalsAtDistanceMm": 1,
+      "lastZeroToFirstOneIntervalsMinutes": [5, 10],
+      "highwayNoTraceReadingsBeforeFinal": [1, 2],
+      "highwayPreferredLastNoTraceToFinalMinutes": [5, 8],
+      "highwayMinimumLastNoTraceToFinalMinutes": 2,
+      "observationIntervals": "初凝、终凝各自的相邻测量间隔不递增，终点复测同刻记录。",
+      "initialFirstEndpointPreferredDistanceMm": 3,
+      "previousRegularIntervalBeforeEndpointMinutes": [
+        2,
+        5
+      ],
+      "allowRepeatedDistances": true,
+      "immediateConfirmationSeparateRow": true,
+      "note": "起始时刻为10:30～11:00；初凝首达终点前常规间隔2～5min，模拟终凝首次终点距前次通常5～10min，目标间隔很短时可缩短。终点后的即时确认复测是单独记录，不将常规2min限制用于即时复测。",
+      "startTimeLocalRange": [
+        "10:30",
+        "11:00"
+      ],
+      "startTimeResolutionMinutes": 1,
+      "waterAmountSource": "首次成功的标准稠度试配实际用水量；填写、单项生成与批量生成均联动",
+      "minimumIntervalBeforeFirstEndpointMinutes": {
+        "initial": 2,
+        "final": 2
+      },
+      "finalRegularIntervalMaximumMinutes": 15
+    },
+    "generationValidation": [
+      "初凝首达3mm前的常规读数应<3mm，避免前一行已达到3～5mm却被忽略。",
+      "距底读数随凝结应总体不减；允许相同读数。",
+      "终凝确认同时记录环形附件不留痕和小端初凝针沉入≤1mm。"
+    ]
+  },
+  "soundness": {
+    "method": "雷氏法（基准法）",
+    "basis": "GB/T 1346—2024 11.1～11.4",
+    "sourceIds": [
+      "text1346",
+      "shandong2025"
+    ],
+    "normative": {
+      "specimenCount": 2,
+      "preBoilAgeHours": 24,
+      "preBoilAgeToleranceHours": 2,
+      "measurements": {
+        "before": "A",
+        "after": "C",
+        "unit": "mm",
+        "resolutionMm": 0.5
+      },
+      "heatingToBoilMinutes": 30,
+      "heatingToleranceMinutes": 5,
+      "boilMinutes": 180,
+      "boilToleranceMinutes": 5,
+      "expansionFormula": "D_i = C_i - A_i",
+      "meanFormula": "D = roundHalfUp((D_1+D_2)/2, 1)",
+      "meanMaxMm": 5.0,
+      "meanMaxInclusive": true,
+      "parallelAbsoluteDifferenceMaxMm": 3.0,
+      "parallelMaxInclusive": false,
+      "firstSetPass": "D <= 5.0 AND abs(D_1-D_2) < 3.0",
+      "firstSetOtherwise": "同一样品立即重做雷氏法和试饼法，任一方法结果不合格则安定性不合格。首次超差/超限的状态应标待复验。",
+      "abnormalDuringMoistCuring": "11.2.3出现规定异常时终止试验，安定性不合格。"
+    },
+    "precision": {
+      "inputDecimals": 1,
+      "inputStepMm": 0.5,
+      "singleExpansionDecimals": 1,
+      "meanDecimals": 1,
+      "meanRounding": "四舍五入（half up），不用五成双。"
+    },
+    "physicalValidation": [
+      "C_i >= A_i",
+      "A与C应为0.5mm的刻度值。",
+      "两个试件膨胀差恰好3.0mm不满足小于3.0mm。"
+    ],
+    "trainingSettings": {
+      "waterwayMeanStepMm": 0.5,
+      "source": "user",
+      "generatedAMinimumMm": 10.0,
+      "generatedCMinimumMm": 10.5,
+      "generatedCMaximumMm": 12.0,
+      "maximumExpansionDifferenceMm": 1.0,
+      "readingStepMm": 0.5,
+      "attainableMeanResultsMm": [
+        0,
+        0.3,
+        0.5,
+        0.8,
+        1,
+        1.3,
+        1.5,
+        1.8,
+        2
+      ],
+      "note": "以上为本次模拟生成经验范围，规范结果及复验判断仍单独使用GB/T1346—2024条款。目标不兼容时保留原草稿并提示可达均值。"
+    }
+  },
+  "density": {
+    "method": "李氏瓶法",
+    "basis": "GB/T 208—2014 第5～7章",
+    "sourceIds": [
+      "text208"
+    ],
+    "normative": {
+      "nominalSpecimenMassG": 60,
+      "massAccuracyG": 0.01,
+      "flaskDivisionMl": 0.1,
+      "initialVolumeRangeMl": [
+        0,
+        1
+      ],
+      "finalVolumeScaleRangeMl": [
+        18,
+        24
+      ],
+      "waterBathTemperatureC": 20,
+      "waterBathToleranceC": 1,
+      "twoReadingsBathTemperatureDifferenceMaxC": 0.2,
+      "constantTemperatureHoldMinMinutes": 30,
+      "preparation": {
+        "sieveMm": 0.9,
+        "dryingTemperatureC": 110,
+        "dryingToleranceC": 5,
+        "dryingHours": 1
+      },
+      "liquid": "无水煤油或与水泥不发生反应的液体；该方法不作集料容量瓶水密度换算。",
+      "formula": "rho_i = massG_i / (finalVolumeMl_i - initialVolumeMl_i)",
+      "resultFormula": "rho = arithmeticMean(rho_1,rho_2)",
+      "replicates": 2,
+      "parallelAbsoluteDifferenceMaxGcm3": 0.02,
+      "parallelMaxInclusive": true
+    },
+    "precision": {
+      "massDecimals": 2,
+      "volumeDecimals": 1,
+      "singleDensityDecimals": 2,
+      "meanDensityDecimals": 2,
+      "densityUnit": "g/cm³"
+    },
+    "physicalValidation": [
+      "finalVolumeMl > initialVolumeMl",
+      "massG>0",
+      "密度双份差应≤0.02g/cm³。"
+    ],
+    "trainingSettings": {
+      "source": "user",
+      "specimens": 2,
+      "massEachG": 60.0,
+      "massDecimals": 2,
+      "initialWaterTemperatureC": 20.0,
+      "finalWaterTemperatureC": 20.0,
+      "temperatureDecimals": 1,
+      "note": "两组生成均固定60.00g，前后水温均固定20.0℃；李氏瓶0.1mL分辨率及平行差仍校验。不可达目标不通过修改质量来匹配。",
+      "initialReadingRangeMl": [
+        0.3,
+        0.9
+      ],
+      "initialReadingStepMl": 0.1
+    }
+  },
+  "flow": {
+    "method": "跳桌法",
+    "basis": "GB/T 2419—2005 5.2、6.4、6.5、第7章；GB175—2023 8.6适用范围",
+    "sourceIds": [
+      "scan2419",
+      "text175"
+    ],
+    "normative": {
+      "materials": "水泥、砂和水用量按相应标准或试验设计确定。2419本身未将450/1350/225g规定为唯一组合。",
+      "jumps": 25,
+      "jumpDurationSeconds": 25,
+      "jumpDurationToleranceSeconds": 1,
+      "allOperationsFromAddingWaterMaxMinutes": 6,
+      "measurements": "胶砂底面两个互相垂直方向直径。",
+      "caliperDivisionMaxMm": 0.5,
+      "formula": "flowMm = round((diameter1Mm + diameter2Mm)/2)",
+      "independentReplicateCountRequiredByChapter7": null,
+      "twoDiametersMaxDifferenceRequiredByChapter7": null,
+      "strengthMortar180Context": "GB175 8.6仅对规定品种/组分的胶砂强度制样用水，0.50水灰比起步，流动不足180mm时按0.01水灰比递增。"
+    },
+    "precision": {
+      "resultDecimals": 0,
+      "unit": "mm",
+      "inputNote": "按卡尺实际分度记录；≤0.5mm不是必须只能读0.5mm整数倍。"
+    },
+    "trainingSettings": {
+      "source": "userApproved",
+      "durationRange": ["5:48.00", "5:59.00"],
+      "durationFormat": "分:秒.百分秒",
+      "durationResolutionMs": 10
+    }
+  },
+  "fineness": {
+    "method": "负压筛析法（基准法）",
+    "basis": "GB/T 1345—2026",
+    "sourceIds": [
+      "samr1345",
+      "draft1345",
+      "partialChinese1345"
+    ],
+    "verificationStatus": "pending_primary_chinese_verification",
+    "verificationNote": "官方题录已核实现行。未获取可核读的正式中文第7章；7.1、7.2数值来自公开英文Draft并由公开培训内容交叉定位。不得标成官方中文原文全文核实。",
+    "provisionalRules": {
+      "nominalMassBySieveG": {
+        "80": 25,
+        "45": 10
+      },
+      "massAccuracyG": 0.01,
+      "preparationSieveMm": 0.9,
+      "negativePressurePa": [
+        4500,
+        5500
+      ],
+      "sievingSeconds": 120,
+      "rawFormula": "rawRetainedPercent_i = retainedMassG_i / sampleMassG_i * 100",
+      "correctedFormula": "F_i = retainedMassG_i / sampleMassG_i * 100 * correctionCoefficient",
+      "formulaVerificationNote": "修正系数C纳入结果式由主代理前轮公开转录定位；本轮未见正式中文公式图片，须保留该来源限制。",
+      "resultDecimals": 2,
+      "resultStepPercent": 0.01,
+      "replicates": 2,
+      "resultFormula": "F = arithmeticMean(F_1,F_2)",
+      "absoluteDifferenceMaxPercentagePoints": {
+        "80": 0.2,
+        "45": 0.5
+      },
+      "differenceMaxInclusive": true,
+      "differenceClauses": {
+        "80": "7.2.2",
+        "45": "7.2.3"
+      },
+      "outOfTolerance": "再做第三次，取最接近且满足相应绝对差限的两次结果的算术平均；第三次仍不能满足则整组作废。",
+      "coefficientValidRange": [
+        0.8,
+        1.2
+      ],
+      "noLegacyRelativeFivePercentRule": true
+    },
+    "trainingSettings": {
+      "source": "userApproved",
+      "defaultSieveUm": 45,
+      "defaultCorrectionCoefficient": 0.84,
+      "correctionCoefficientEditable": true,
+      "intermediateRounding": "筛余率先按五成双修约，公路保留两位小数，水运保留一位小数，再乘试验筛修正系数并按同一精度修约。",
+      "coefficientNote": "0.84为用户模板培训默认值，不是所有试验筛的通用校准常数。"
+    },
+    "physicalValidation": [
+      "sampleMassG>0",
+      "0<=retainedMassG<=sampleMassG",
+      "绝对差单位是百分点，不能除以均值误写成相对百分差。",
+      "不要将历史2005的精度或相对5%规则混入2026方法。"
+    ]
+  },
+  "specificSurface": {
+    "method": "勃氏法",
+    "basis": "GB/T 8074—2008 第5～8章、附录B",
+    "sourceIds": [
+      "scan8074",
+      "samr8074"
+    ],
+    "verifiedOriginalPages": {
+      "massPorosity": "印刷第3页，PDF第7页",
+      "equations": "印刷第3～4页，PDF第7～8页",
+      "resultTreatment": "印刷第4页，PDF第8页",
+      "appendixB": "印刷第6页，PDF第10页"
+    },
+    "normative": {
+      "massAccuracyG": 0.001,
+      "stopwatchAccuracySeconds": 0.5,
+      "relativeHumidityMaxPercent": 50,
+      "calibration": {
+        "normalMaxIntervalMonths": 12,
+        "frequentUseMaxIntervalMonths": 6,
+        "requiredAfterRepair": true,
+        "basis": "6.1～6.3、JC/T956"
+      },
+      "densityBasis": "按GB/T208测定试样密度。",
+      "porosity": {
+        "PI_PII": {
+          "nominal": 0.5,
+          "tolerance": 0.005
+        },
+        "otherIncludingPO": {
+          "nominal": 0.53,
+          "tolerance": 0.005
+        },
+        "adjustmentAllowed": true,
+        "adjustmentBasis": "7.3：按默认空隙率不能压到7.5规定位置时允许改变；用2000g（5等）砝码压实至规定位置。"
+      },
+      "massFormula": "m_g = rho_g_cm3 * layerVolume_cm3 * (1 - porosity)",
+      "prepareNewBedEachAirTrial": true,
+      "newFilterPaperEachTrial": true,
+      "formulaGeneralTemperatureDifferenceLE3C": "S = Ss * (rhoS/rho) * sqrt(t/ts) * ((1-epsS)/(1-eps)) * pow(eps/epsS, 1.5)",
+      "formulaGeneralTemperatureDifferenceGT3C": "S = Ss * (rhoS/rho) * sqrt(t/ts) * ((1-epsS)/(1-eps)) * pow(eps/epsS, 1.5) * sqrt(etaS/eta)",
+      "temperatureCorrectionThresholdC": 3,
+      "temperatureCorrectionCondition": "abs(testTemperatureC-calibrationTemperatureC)>3",
+      "formulaClauses": {
+        "sameDensitySamePorosity": [
+          "8.1式(2)",
+          "8.1式(3)"
+        ],
+        "differentPorosity": [
+          "8.2式(4)",
+          "8.2式(5)"
+        ],
+        "differentDensityAndPorosity": [
+          "8.3式(6)",
+          "8.3式(7)"
+        ]
+      },
+      "formulaNote": "通式中相同参数比为1时化简。若密度或孔隙率改变，不得仅用Ss*sqrt(t/ts)。证书标样ε=.500不能覆盖P·O试样默认ε=.530。",
+      "inverseFormula": "t = ts * pow(S / (Ss*(rhoS/rho)*((1-epsS)/(1-eps))*pow(eps/epsS,1.5)*temperatureFactor), 2)",
+      "temperatureFactorDefinition": "温差≤3℃取1；温差>3℃取sqrt(etaS/eta)。",
+      "units": {
+        "rho": "g/cm³",
+        "layerVolume": "cm³",
+        "time": "s",
+        "eta": "μPa·s",
+        "surfaceStandardFormula": "cm²/g",
+        "surfaceReport": "m²/kg",
+        "cm2gPerM2kg": 10
+      },
+      "replicates": 2,
+      "resultFormula": "S = arithmeticMean(S_1,S_2)",
+      "parallelRuleVerbatim": "如二次试验结果相差2%以上时，应重新试验。",
+      "parallelThresholdPercent": 2,
+      "retestAtExactlyThreshold": true,
+      "parallelPercentDenominatorDefinedInClause": false,
+      "resultStepCm2PerG": 10,
+      "resultStepM2PerKg": 1
+    },
+    "precision": {
+      "specimenMassDecimals": 3,
+      "reportSurfaceM2KgDecimals": 0,
+      "calibrationDataMustKeepOriginalPrecision": true,
+      "calibrationTimeMustNotBeRoundedToTrialStopwatchStep": true,
+      "note": "最终结果10cm²/g≡1m²/kg修约不应预先作用于Ss=360.6或Ts=97.8等标定输入。"
+    },
+    "calibration": {
+      "source": "certificate",
+      "identifier": "FWZC-2026050024",
+      "layerVolumeCm3": 1.866,
+      "standardDensityGcm3": 3.18,
+      "standardSurfaceM2Kg": 360.6,
+      "standardSurfaceCm2G": 3606,
+      "standardPorosity": 0.5,
+      "standardTransitSeconds": 97.8,
+      "temperatureC": 20.3,
+      "temperatureSource": "旁边手写校准温度，主代理根据照片读为20.3℃。",
+      "temperatureEditable": true,
+      "computedStandardMassUnroundedG": 2.96694,
+      "recordedStandardMassG": 2.967,
+      "note": "2.967是标样密度3.18、体积1.866与ε=.500所得称样量；试样质量应按自己的密度和空隙率重算，不可所有样品套用2.967。"
+    },
+    "airViscosity": {
+      "basis": "附录B（资料性附录）",
+      "sourceId": "scan8074",
+      "printedPage": 6,
+      "pdfPage": 10,
+      "visuallyVerified": true,
+      "columns": [
+        "temperatureC",
+        "mercuryDensityGcm3",
+        "etaMicroPaS",
+        "sqrtEtaPrinted"
+      ],
+      "rows": [
+        [
+          8,
+          13.58,
+          17.49,
+          4.18
+        ],
+        [
+          10,
+          13.57,
+          17.59,
+          4.19
+        ],
+        [
+          12,
+          13.57,
+          17.68,
+          4.2
+        ],
+        [
+          14,
+          13.56,
+          17.78,
+          4.22
+        ],
+        [
+          16,
+          13.56,
+          17.88,
+          4.23
+        ],
+        [
+          18,
+          13.55,
+          17.98,
+          4.24
+        ],
+        [
+          20,
+          13.55,
+          18.08,
+          4.25
+        ],
+        [
+          22,
+          13.54,
+          18.18,
+          4.26
+        ],
+        [
+          24,
+          13.54,
+          18.28,
+          4.28
+        ],
+        [
+          26,
+          13.53,
+          18.37,
+          4.29
+        ],
+        [
+          28,
+          13.53,
+          18.47,
+          4.3
+        ],
+        [
+          30,
+          13.52,
+          18.57,
+          4.31
+        ],
+        [
+          32,
+          13.52,
+          18.67,
+          4.32
+        ],
+        [
+          34,
+          13.51,
+          18.76,
+          4.33
+        ]
+      ],
+      "softwareInterpolation": {
+        "method": "线性插值η后以未截位η计算sqrt(ηs/η)。",
+        "status": "software_convention_not_explicit_standard_clause",
+        "exampleTemperatureC": 20.3,
+        "exampleInterpolatedEtaMicroPaS": 18.095,
+        "outsideTable": "不无提示外推；要求温度8～34℃或另行提供有来源的η值。",
+        "note": "表中sqrtη已显示到2位；软件若使用完整η开方，应说明采用η列计算而不是对已四舍五入的sqrtη列再次插值。"
+      },
+      "mercuryDensityUse": "此列与试料层体积校准有关；不得当作试样密度ρ或空气黏度η。"
+    },
+    "softwareConventions": {
+      "parallelRelativeDifferenceFormula": "100 * abs(S_1-S_2) / ((S_1+S_2)/2)",
+      "parallelFormulaStatus": "软件约定分母，8.4.1原句未定义。",
+      "avoidPrematureRounding": true,
+      "preserveUserCertificateDecimals": true
+    },
+    "physicalValidation": [
+      "rho>0",
+      "rhoS>0",
+      "0<eps<1",
+      "0<epsS<1",
+      "t>0",
+      "ts>0",
+      "Ss>0",
+      "layerVolumeCm3>0",
+      "每次重新制备料层。",
+      "称样量严格取rho*V*(1−eps)再记录至0.001g；不可为达目标任意改称样量。"
+    ],
+    "trainingSettings": {
+      "source": "user",
+      "generatedSpecimenTemperatureRangeC": [
+        20.0,
+        20.5
+      ],
+      "temperatureStepC": 0.1,
+      "note": "只限定两组试样测量温度；证书的标样校准温度单独保留为可编辑20.3℃。"
+    }
+  },
+  "exceptionsAndUnverified": [
+    {
+      "item": "1345—2026第7章",
+      "status": "pending_primary_chinese_verification",
+      "detail": "官方现行状态已核实，但正式中文结果公式与7.1/7.2原页未取得；Draft的两位百分数、80μm0.20pp、45μm0.50pp暂用并明确来源限制。"
+    },
+    {
+      "item": "1345—2026公式图与C",
+      "status": "provisional_from_parent_research",
+      "detail": "本轮英文转录未渲染公式图，主代理前轮已定位C纳入结果；本JSON不称其已读正式中文原图。"
+    },
+    {
+      "item": "1346标准稠度P独立修约条文",
+      "status": "not_found",
+      "detail": "采用模板1位%，不把模板显示规则称作8.3另有明确精度条文。"
+    },
+    {
+      "item": "8074二次差百分比分母",
+      "status": "not_explicit_in_8_4_1",
+      "detail": "均值分母是软件约定，应保留说明；原句2%以上含临界2%。"
+    },
+    {
+      "item": "8074附录B非偶数温度插值",
+      "status": "software_convention",
+      "detail": "η线性插值是透明的软件约定，非附录B明定；20.3℃插值得18.095μPa·s。"
+    },
+    {
+      "item": "用户训练经验",
+      "status": "user_approved",
+      "detail": "标稠2～4次与动态起始水量、初凝1/3距底mm生成习惯及胶砂流动度用时范围为用户设置，与规范约束分别保存。"
+    }
+  ]
+}

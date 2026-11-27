@@ -1,0 +1,635 @@
+{
+  "version": "2026-11-25-verified-1",
+  "purpose": "细集料模拟培训；不是实际检验检测记录",
+  "scope": {
+    "naturalSandDefaultMethods": [
+      "sieve",
+      "mud",
+      "clay",
+      "bottleDensity"
+    ],
+    "manufacturedSandDefaultMethods": [
+      "sieve",
+      "bottleDensity",
+      "looseBulkDensity"
+    ],
+    "notIncluded": [
+      "含水率",
+      "坍落筒法密度",
+      "吸水率",
+      "紧装/振实密度",
+      "石粉/MB",
+      "氯离子",
+      "有害物质"
+    ],
+    "templateUnusedFields": "不在本轮范围的原模板栏目保留表式并显示/，不填入虚构检测结果。"
+  },
+  "sources": {
+    "method": {
+      "standard": "JTG 3432—2024 公路工程集料试验规程",
+      "officialPdf": "https://xxgk.mot.gov.cn/jigou/glj/202403/P020241012606146067581.pdf",
+      "officialNotice": "https://xxgk.mot.gov.cn/2020/jigou/glj/202403/t20240301_4032013.html",
+      "pageConvention": "printedPage为页脚印刷页；pdfPage为从1计数的PDF页序。已逐页图像核实结果精度、公式及允许误差。"
+    },
+    "judgment": {
+      "standard": "JTG/T 3650—2020 公路桥涵施工技术规范",
+      "officialPdf": "https://xxgk.mot.gov.cn/2020/jigou/glj/202006/P020200630665628060420.pdf",
+      "technicalLimitsClause": "6.3.1、表6.3.1",
+      "technicalLimitsPrintedPages": [
+        38,
+        39
+      ],
+      "technicalLimitsPdfPages": [
+        49,
+        50
+      ],
+      "classificationClause": "6.3.3、表6.3.3",
+      "gradingClause": "6.3.4、表6.3.4-1、表6.3.4-2及注",
+      "gradingPrintedPages": [
+        39,
+        40
+      ],
+      "gradingPdfPages": [
+        50,
+        51
+      ]
+    }
+  },
+  "sieve": {
+    "method": "T 0327—2005 细集料筛分试验",
+    "clauses": "2.1、2.2、3表T0327-1、4.1、5、6",
+    "printedPages": [
+      158,
+      159,
+      160,
+      161
+    ],
+    "pdfPages": [
+      164,
+      165,
+      166,
+      167
+    ],
+    "defaultMethod": "干筛法",
+    "defaultSieveMmDescending": [
+      4.75,
+      2.36,
+      1.18,
+      0.6,
+      0.3,
+      0.15,
+      "底"
+    ],
+    "defaultSieveBasis": "用户三份Excel和天然砂/机制砂PDF原始记录均用这六个筛孔与底；也覆盖JTG/T3650表6.3.4-1全部判定筛孔。T0327第2.1规定按粒级选孔，不是只能用这六孔。",
+    "oversize": "T0327修订条文说明明确不再要求试验前筛除9.5mm以上颗粒。若追加9.5、13.2等大筛，该部分质量也必须纳入4.75mm累计筛余；不能丢弃超粒径颗粒后重置总量。",
+    "specimens": 2,
+    "minimumMassPerSpecimen": {
+      "nominal4_75mmG": 500,
+      "nominalAtMost2_36mmG": 300,
+      "extraFineSandG": 100,
+      "scopeNote": "默认模板为4.75mm档，采用每份最低500g；不因名称中砂、细砂直接擅自改用300g或100g档。"
+    },
+    "balance": {
+      "minimumCapacityG": 1000,
+      "maximumReadabilityG": 0.1
+    },
+    "recoveredMassFormula": "M=sum(各选用筛孔分计筛余质量)+筛底质量",
+    "fractionRetainedFormula": "p_i=m_i/M*100",
+    "cumulativeRetainedFormula": "A_i=该号筛及以上各号筛分计筛余率之和",
+    "passingFormula": "P_i=100-A_i",
+    "lossFormula": "(干燥试样总质量-M)/干燥试样总质量*100",
+    "precision": {
+      "inputMassG": 0.1,
+      "fractionRetainedPercent": 0.01,
+      "cumulativeRetainedPercent": 0.01,
+      "singlePassingPercent": 0.1,
+      "meanPassingPercent": 0.1,
+      "lossPercent": 0.01
+    },
+    "maximumLossPercent": 0.5,
+    "samplePassingResult": "取两份对应筛孔通过率算术平均值，精确至0.1%；报告累计筛余可由100-平均通过率得到，按样例显示0.1%。",
+    "finenessModulus": {
+      "formula": "Mx=(A0.15+A0.3+A0.6+A1.18+A2.36-5*A4.75)/(100-A4.75)",
+      "inputsAreCumulativeRetained": true,
+      "singlePrecision": 0.01,
+      "meanPrecision": 0.1,
+      "resultFormula": "两份单值算术平均，精确至0.1",
+      "maximumRepeatabilityDifference": 0.2,
+      "invalidWhen": "100-A4.75必须大于0；仅有目标细度模数不能唯一决定整套筛余质量。"
+    },
+    "repeatability": {
+      "sieve0_075mmPassingDifferencePercentagePoints": 1.0,
+      "otherSieves": "未发现T0327给其他各筛通过率统一规定平行差，不套用任意2%/5%阈值。"
+    },
+    "wetSieveRecommendation": {
+      "clause": "T0327第1.2",
+      "trigger": "0.075mm通过率大于5%时，宜采用水洗法",
+      "wording": "宜，非应",
+      "scopeNote": "本轮按干筛模板，不从0.15mm通过率推定0.075mm含量；不能因材料名称机制砂就自动认定触发。"
+    },
+    "pan": "底仅填质量，用于质量闭合；分计/累计/通过率依样例显示/。"
+  },
+  "bottleDensity": {
+    "method": "T 0328—2005 细集料表观密度试验（容量瓶法）",
+    "clauses": "2、3、4、5.1、5.2、5.3、6",
+    "printedPages": [
+      161,
+      162,
+      163
+    ],
+    "pdfPages": [
+      167,
+      168,
+      169
+    ],
+    "specimens": 2,
+    "bottleCapacityMl": 500,
+    "preparationMassApproximateG": 325,
+    "preparationMassHardMinimumG": null,
+    "massNote": "标准为约325g两份，没有给322g或325g严格下限/上限；用户322~325g是培训生成范围。",
+    "balance": {
+      "minimumCapacityG": 1000,
+      "maximumReadabilityG": 0.1
+    },
+    "variables": {
+      "m0": "试样烘干质量g",
+      "m1": "瓶加水总质量g",
+      "m2": "试样、水及瓶总质量g"
+    },
+    "relativeFormula": "gammaA=m0/(m0+m1-m2)",
+    "densityFormula": "rhoA=gammaA*waterDensity",
+    "physicalValidation": "m0>0；m1>0；m2>m1；0<m0+m1-m2<m0；表观相对密度及表观密度结果有限。",
+    "precision": {
+      "inputMassG": 0.1,
+      "singleRelative": 0.001,
+      "meanRelative": 0.001,
+      "singleDensityGPerCm3": 0.001,
+      "meanDensityGPerCm3": 0.001,
+      "waterDensityGPerCm3": 1e-05
+    },
+    "sampleMatchingSequence": "先将每份表观相对密度修约至0.001，再乘该份水密度并修约密度至0.001；两份对应测定值平均。该顺序与条文5.1、5.2顺序及用户天然砂PDF一致。",
+    "repeatability": {
+      "quantity": "表观相对密度",
+      "maximumAbsoluteDifference": 0.02,
+      "note": "不是直接拿表观密度差替代该条件。"
+    },
+    "temperatureC": {
+      "nominal": 23,
+      "tolerance": 2,
+      "minimum": 21,
+      "maximum": 25
+    },
+    "waterDensityGPerCm3": {
+      "21": 0.99802,
+      "22": 0.99779,
+      "23": 0.99756,
+      "24": 0.99733,
+      "25": 0.99702
+    },
+    "soakHours": 24,
+    "soakToleranceHours": 0.5,
+    "minimumConstantTemperatureBathHours": 2,
+    "dryingTemperatureC": 105,
+    "dryingTemperatureToleranceC": 5,
+    "preSoakDrying": "浸泡之前不得烘干处理；经过拌和楼等加热干燥的样品试验前需室温放置不少于12h。试样烘干质量在浸泡称量完成后烘至恒重获得。"
+  },
+  "looseBulkDensity": {
+    "method": "T 0331—1994 细集料堆积密度及空隙率试验（本轮仅松散堆积）",
+    "clauses": "2.1、2.2、3、4.1、4.3、5.1、5.2、5.4、6",
+    "printedPages": [
+      170,
+      171,
+      172
+    ],
+    "pdfPages": [
+      176,
+      177,
+      178
+    ],
+    "specimens": 2,
+    "preparationMassApproximateEachG": 2500,
+    "preparationMassHardMinimumG": null,
+    "massNote": "约2500g为准备试样量，不是容量筒内装入砂必须达到2500g。容量筒为约1L，所装砂质量随松散堆积密度变化。",
+    "balance": {
+      "minimumCapacityG": 5000,
+      "maximumReadabilityG": 1
+    },
+    "nominalCylinderCapacityL": 1,
+    "cylinderCalibrationPrecisionL": 0.001,
+    "cylinderCalibrationFormula": "V=(筒、玻璃片与水总质量kg-筒及玻璃片质量kg)/该水温水密度g每cm3",
+    "formula": "rhoBulk=(筒与砂总质量kg-空筒质量kg)/实测筒容积L",
+    "precision": {
+      "massKg": 0.001,
+      "volumeL": 0.001,
+      "singleDensityGPerCm3": 0.001,
+      "meanDensityGPerCm3": 0.001
+    },
+    "maximumRepeatabilityDifferenceGPerCm3": 0.035,
+    "sampleMatchingValues": {
+      "emptyCylinderKg": 0.384,
+      "calibratedVolumeL": 1.013,
+      "filledCylinderKg": [
+        1.896,
+        1.911
+      ],
+      "singleResultsGPerCm3": [
+        1.493,
+        1.507
+      ],
+      "meanResultGPerCm3": 1.5
+    },
+    "operation": "松散装填、刮平，不振实、不压实；用户杯质量/实测容积为该培训器具的配置，不是所有容量筒的标准固定值。"
+  },
+  "mud": {
+    "method": "T 0333—2000 细集料含泥量试验（筛洗法）",
+    "clauses": "1、2.1、3、4、5、6",
+    "printedPages": [
+      176,
+      177,
+      178
+    ],
+    "pdfPages": [
+      182,
+      183,
+      184
+    ],
+    "scope": "本轮天然砂；该方法测定小于0.075mm黏土、淤泥及尘屑含量，不应用于机制砂、石屑、特细砂等。",
+    "specimens": 2,
+    "preparationMassApproximateEachG": 400,
+    "preparationMassHardMinimumG": null,
+    "massNote": "条文是约400g试样两份，不是明确最小400g；用户PDF417.6/412.6g是符合约400g的具体样例。生成400+g可作模板约定，但不得冒称规范的硬性最低量。",
+    "maximumBalanceReadabilityG": 0.1,
+    "formula": "Qn=(试验前烘干质量-试验后烘干恒重质量)/试验前烘干质量*100",
+    "precision": {
+      "inputMassG": 0.1,
+      "singlePercent": 0.01,
+      "meanPercent": 0.1
+    },
+    "meanFormula": "两份单值算术平均，最终精确至0.1%",
+    "maximumRepeatabilityDifferencePercentagePoints": 0.5,
+    "soakHours": 2,
+    "screeningSievesMm": [
+      1.18,
+      0.075
+    ],
+    "dryingTemperatureC": 105,
+    "dryingTemperatureToleranceC": 5,
+    "drying": "试验前及洗后均烘干至恒重，不设置未经核实的固定烘干小时数。",
+    "sampleRegression": {
+      "beforeG": [
+        417.6,
+        412.6
+      ],
+      "afterG": [
+        412.4,
+        406.1
+      ],
+      "singlePercent": [
+        1.25,
+        1.58
+      ],
+      "meanPercent": 1.4
+    },
+    "precisionAgreement": "用户PDF的单值2位、平均1位与标准5.1和5.2完全一致，不是标准/样例冲突。"
+  },
+  "clay": {
+    "method": "T 0335—1994 细集料泥块含量试验",
+    "clauses": "1、2.1、3、4、5、6",
+    "printedPages": [
+      178,
+      179
+    ],
+    "pdfPages": [
+      184,
+      185
+    ],
+    "specimens": 2,
+    "preparationMassApproximateEachG": 200,
+    "preparationMassHardMinimumG": null,
+    "massNote": "先筛除1.18mm以下颗粒，再缩分为约200g两份；不是从未筛分整份砂随便称200g。条文未给明确最小200g。用户PDF206.1/209.4g为具体样例。",
+    "maximumBalanceReadabilityG": 0.1,
+    "initialSieveMm": 1.18,
+    "washSieveMm": 0.6,
+    "formula": "Qk=(试验前1.18mm筛上烘干质量-碾洗后0.6mm筛上烘干恒重质量)/试验前1.18mm筛上烘干质量*100",
+    "precision": {
+      "inputMassG": 0.1,
+      "singlePercent": 0.01,
+      "meanPercent": 0.1
+    },
+    "meanFormula": "两份单值算术平均，最终精确至0.1%",
+    "maximumRepeatabilityDifferencePercentagePoints": 1.5,
+    "soakHours": 24,
+    "soakToleranceHours": 0.5,
+    "dryingTemperatureC": 105,
+    "dryingTemperatureToleranceC": 5,
+    "sampleRegression": {
+      "beforeG": [
+        206.1,
+        209.4
+      ],
+      "afterG": [
+        204.8,
+        208.5
+      ],
+      "singlePercent": [
+        0.63,
+        0.43
+      ],
+      "meanPercent": 0.5
+    },
+    "precisionAgreement": "用户PDF的单值2位、平均1位与标准5.1和5.2完全一致。"
+  },
+  "constantMass": {
+    "clause": "JTG3432第2.1.23条",
+    "minimumIntervalHours": 3,
+    "consecutiveWeighingsRequired": 2,
+    "maximumMassChangePercent": 0.1,
+    "note": "不少于3h间隔连续两次，质量变化不大于0.1%即恒重；培训记录填写两次，第二次为恒重采用值。百分比变化分母条文未明示，如软件取前次需标为实现约定。"
+  },
+  "grading": {
+    "source": "JTG/T3650表6.3.4-1及注",
+    "quantity": "累计筛余百分率；下列范围均按下限、上限升序列出",
+    "sievesMm": [
+      4.75,
+      2.36,
+      1.18,
+      0.6,
+      0.3,
+      0.15
+    ],
+    "naturalSand": {
+      "1": {
+        "4.75": [
+          0,
+          10
+        ],
+        "2.36": [
+          5,
+          35
+        ],
+        "1.18": [
+          35,
+          65
+        ],
+        "0.6": [
+          71,
+          85
+        ],
+        "0.3": [
+          80,
+          95
+        ],
+        "0.15": [
+          90,
+          100
+        ]
+      },
+      "2": {
+        "4.75": [
+          0,
+          10
+        ],
+        "2.36": [
+          0,
+          25
+        ],
+        "1.18": [
+          10,
+          50
+        ],
+        "0.6": [
+          41,
+          70
+        ],
+        "0.3": [
+          70,
+          92
+        ],
+        "0.15": [
+          90,
+          100
+        ]
+      },
+      "3": {
+        "4.75": [
+          0,
+          10
+        ],
+        "2.36": [
+          0,
+          15
+        ],
+        "1.18": [
+          0,
+          25
+        ],
+        "0.6": [
+          16,
+          40
+        ],
+        "0.3": [
+          55,
+          85
+        ],
+        "0.15": [
+          90,
+          100
+        ]
+      }
+    },
+    "manufacturedSand": {
+      "1": {
+        "4.75": [
+          0,
+          10
+        ],
+        "2.36": [
+          5,
+          35
+        ],
+        "1.18": [
+          35,
+          65
+        ],
+        "0.6": [
+          71,
+          85
+        ],
+        "0.3": [
+          80,
+          95
+        ],
+        "0.15": [
+          85,
+          97
+        ]
+      },
+      "2": {
+        "4.75": [
+          0,
+          10
+        ],
+        "2.36": [
+          0,
+          25
+        ],
+        "1.18": [
+          10,
+          50
+        ],
+        "0.6": [
+          41,
+          70
+        ],
+        "0.3": [
+          70,
+          92
+        ],
+        "0.15": [
+          80,
+          94
+        ]
+      },
+      "3": {
+        "4.75": [
+          0,
+          10
+        ],
+        "2.36": [
+          0,
+          15
+        ],
+        "1.18": [
+          0,
+          25
+        ],
+        "0.6": [
+          16,
+          40
+        ],
+        "0.3": [
+          55,
+          85
+        ],
+        "0.15": [
+          75,
+          94
+        ]
+      }
+    },
+    "deviationAllowance": {
+      "strictSievesMm": [
+        4.75,
+        0.6
+      ],
+      "permittedDeviationSievesMm": [
+        2.36,
+        1.18,
+        0.3,
+        0.15
+      ],
+      "maximumSumDeviationPercentagePoints": 5,
+      "formula": "对每个允许略超筛孔，excess=max(lower-A,0,A-upper)，所有excess相加<=5；4.75与0.6必须在限值内，不参与该宽限。",
+      "meaning": "判定某一级配区时，不可仅因其他某一孔超出本表限值便直接判整体不符合，需计算超出值之和；也不可把单孔容许超差均放大为5后不求和。",
+      "mortarSpecialCase": "对砂浆用砂，4.75mm累计筛余应为0。本模块默认桥涵混凝土用砂，不自动套用砂浆特例。"
+    },
+    "categoryAllowedZones": {
+      "I": [
+        2
+      ],
+      "II": [
+        1,
+        2,
+        3
+      ],
+      "III": [
+        1,
+        2,
+        3
+      ]
+    },
+    "zoneVsClass": "级配区1/2/3与材料质量类别I/II/III是不同字段。"
+  },
+  "finenessClassification": {
+    "source": "JTG/T3650表6.3.3",
+    "coarse": {
+      "label": "粗砂",
+      "minimum": 3.1,
+      "maximum": 3.7
+    },
+    "medium": {
+      "label": "中砂",
+      "minimum": 2.3,
+      "maximum": 3.0
+    },
+    "fine": {
+      "label": "细砂",
+      "minimum": 1.6,
+      "maximum": 2.2
+    },
+    "outsideListedRanges": "本表未列范围，不擅自添加特细砂等分类并冒称来自表6.3.3。",
+    "displayClassificationPrecision": 0.1,
+    "defaultTargetClass": "中砂",
+    "defaultTargetZone": 2,
+    "note": "细度模数不能唯一表征级配，FM合格不代表级配区一定合格；目标生成应同时验证FM、级配区及质量闭合。"
+  },
+  "technicalJudgment": {
+    "source": "JTG/T3650表6.3.1",
+    "naturalSand": {
+      "I": {
+        "mudMaxPercent": 1.0,
+        "clayMaxPercent": 0.0
+      },
+      "II": {
+        "mudMaxPercent": 3.0,
+        "clayMaxPercent": 1.0
+      },
+      "III": {
+        "mudMaxPercent": 5.0,
+        "clayMaxPercent": 2.0
+      }
+    },
+    "common": {
+      "apparentDensityMinimumGPerCm3": 2.5,
+      "looseBulkDensityMinimumGPerCm3": 1.4
+    },
+    "manufacturedSandScope": "本轮默认不测含泥/泥块/石粉/MB，不以天然砂含泥限值给机制砂自动判定；密度、松散堆积密度限值使用common。",
+    "scopeOfConclusion": "只评价本轮已选择且有效完成的训练项目，不生成覆盖未检测项目的全项合格结论。"
+  },
+  "userTrainingConfiguration": {
+    "separateFromNormativeRules": true,
+    "bottleDryMassG": {
+      "minimum": 322,
+      "maximum": 325,
+      "step": 0.1,
+      "source": "用户指定培训生成范围，非标准硬性界限"
+    },
+    "bottleAndWaterMassG": {
+      "numberOfBaselines": 4,
+      "selectedPerCase": 2,
+      "selectionWithoutReplacement": true,
+      "maximumPerturbationAroundEachBaselineG": 0.2,
+      "stepG": 0.1,
+      "baselineValuesG": [
+        637.1,
+        626.5,
+        645.1,
+        682.1
+      ],
+      "baselineValuesNote": "用户指定，两个平行组各选不同基准值，独立浮动不超过±0.2g。",
+      "source": "用户指定培训器具方案；真实检测应实际称量瓶加水质量。"
+    },
+    "bulkCylinder": {
+      "emptyMassKg": 0.384,
+      "calibratedVolumeL": 1.013,
+      "source": "用户样例/已确认培训器具配置；规范仅规定容量筒约1L并经标定，不固定为此质量与容积"
+    },
+    "generatedRecords": "始终标识模拟培训用，不修改或伪装真实原始试验数据。"
+  },
+  "rounding": {
+    "numericPrecisionVerified": true,
+    "tieBreakConvention": "本研究仅核实每项方法明确精确位数；逢5取舍沿用主系统已经向用户说明的十进制修约配置，不冒称这些方法条文另有统一逢5规则。",
+    "displayZeros": "记录与报告须补足对应有效小数位，例如水密度0.99756、密度2.660、含泥单值1.25及平均1.4。",
+    "inputMassPrecisionBasis": "细筛分/容量瓶/含泥/泥块仪器感量均≤0.1g且用户样例均1位g；堆积仪器感量≤1g，模板kg用3位、容积L用3位。"
+  }
+}

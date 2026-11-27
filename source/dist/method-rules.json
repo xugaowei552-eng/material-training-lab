@@ -1,0 +1,949 @@
+{
+  "version": "2026-11-25-verified-1",
+  "purpose": "模拟培训，非真实检验检测记录",
+  "source": {
+    "testStandard": "JTG 3432—2024 公路工程集料试验规程",
+    "testStandardOfficialPdf": "https://xxgk.mot.gov.cn/jigou/glj/202403/P020241012606146067581.pdf",
+    "testStandardOfficialNotice": "https://xxgk.mot.gov.cn/2020/jigou/glj/202403/t20240301_4032013.html",
+    "judgmentStandard": "JTG/T 3650—2020 公路桥涵施工技术规范",
+    "judgmentStandardOfficialPdf": "https://xxgk.mot.gov.cn/2020/jigou/glj/202006/P020200630665628060420.pdf",
+    "judgmentStandardOfficialNotice": "https://xxgk.mot.gov.cn/jigou/glj/202006/t20200630_3321368.html",
+    "verification": "方法规则已对照交通运输部PDF原页图像核验，OCR仅作定位；下列printedPages为页脚页码、pdfPages为从1计数的PDF页序。"
+  },
+  "nominalMaximumMm": [
+    16,
+    19,
+    26.5,
+    31.5,
+    37.5
+  ],
+  "minimumMassPerSpecimenG": {
+    "sieve": {
+      "16": 1500,
+      "19": 2000,
+      "26.5": 4000,
+      "31.5": 5000,
+      "37.5": 6500
+    },
+    "density": {
+      "16": 1100,
+      "19": 1300,
+      "26.5": 1800,
+      "31.5": 2000,
+      "37.5": 2500
+    },
+    "mud": {
+      "16": 1000,
+      "19": 3000,
+      "26.5": 3000,
+      "31.5": 5000,
+      "37.5": 5000
+    },
+    "clay": {
+      "16": 1000,
+      "19": 3000,
+      "26.5": 3000,
+      "31.5": 5000,
+      "37.5": 5000
+    },
+    "needle": {
+      "16": 500,
+      "19": 1000,
+      "26.5": 1700,
+      "31.5": 3000,
+      "37.5": 5000
+    }
+  },
+  "specimenCounts": {
+    "sieve": 2,
+    "density": 2,
+    "mud": 2,
+    "clay": 2,
+    "crush": 2,
+    "needle": 1
+  },
+  "sieve": {
+    "method": "T 0302—2024 干筛法",
+    "clauses": "3表T0302-1、4、6.1、6.3、7",
+    "printedPages": [
+      22,
+      23,
+      24,
+      25
+    ],
+    "pdfPages": [
+      28,
+      29,
+      30,
+      31
+    ],
+    "initialMass": "干燥试样总质量m0，按公称最大粒径每份最小质量控制",
+    "recoveredMassFormula": "M=各筛分计筛余质量之和+筛底质量",
+    "lossPercentFormula": "(m0-M)/m0*100",
+    "retainedPercentFormula": "各筛分计筛余质量/M*100",
+    "cumulativeRetainedPercentFormula": "该号筛及以上各筛分计筛余率之和",
+    "passingPercentFormula": "100-累计筛余率",
+    "resultFormula": "两份试样对应筛孔通过率算术平均值",
+    "precision": {
+      "lossPercent": 0.01,
+      "retainedPercent": 0.01,
+      "cumulativeRetainedPercent": 0.01,
+      "passingPercent": 0.1,
+      "meanPassingPercent": 0.1
+    },
+    "maximumLossPercent": 0.5,
+    "repeatability": {
+      "applicableSieveMm": 0.075,
+      "absoluteDifferencePercentagePoints": 1.0,
+      "otherSieves": "T0302第7条未给出其他各筛孔重复性限值，不添加自定义强制限值"
+    },
+    "pan": "筛底计入回收总质量；通过率、筛余率在原始记录中显示/，不得伪装为另一个筛孔结果",
+    "warning": "干筛法不适用于准确测定0.075mm以下含量；本功能按用户干筛模板实现。"
+  },
+  "density": {
+    "method": "T 0304—2024 网篮法，仅表观密度",
+    "clauses": "3.1表T0304-1、4.1、4.2、4.8、4.9、5.1、5.2、5.4、6.1、附录A",
+    "printedPages": [
+      29,
+      30,
+      31,
+      32,
+      296
+    ],
+    "pdfPages": [
+      35,
+      36,
+      37,
+      38,
+      302
+    ],
+    "massControl": "试样准备时为4.75mm筛上（特殊3~5mm、3~10mm采用2.36mm）颗粒，缩分每份最低质量；不能把整个原样总质量当密度试样质量",
+    "apparentRelativeDensityFormula": "gammaA=烘干质量/(烘干质量-水中质量)",
+    "apparentDensityFormula": "rhoA=gammaA*waterDensity",
+    "resultFormula": "两份测定值算术平均值",
+    "precision": {
+      "apparentRelativeDensity": 0.001,
+      "apparentDensityGPerCm3": 0.001,
+      "meanApparentRelativeDensity": 0.001,
+      "meanApparentDensityGPerCm3": 0.001
+    },
+    "repeatability": {
+      "quantity": "表观相对密度",
+      "absoluteDifference": 0.02,
+      "notDensityDifference": true
+    },
+    "waterTemperatureC": {
+      "minimum": 21,
+      "maximum": 25,
+      "nominal": 23,
+      "tolerance": 2
+    },
+    "waterDensityGPerCm3": {
+      "21": 0.99802,
+      "22": 0.99779,
+      "23": 0.99756,
+      "24": 0.99733,
+      "25": 0.99702
+    },
+    "interpolation": "附录A只列整数温度；小数温度的线性插值属于软件实现约定，当前未核实规范有明确插值条款。第一版可只允许整数21~25℃避免臆定。",
+    "soakHours": 24,
+    "soakToleranceHours": 0.5,
+    "minimumConstantTemperatureBathHours": 2,
+    "temperatureDriftMaximumC": 2,
+    "sequenceForUserPdfRegression": "用户样例采用先将gammaA修约至0.001再乘水密度，所得rhoA修约至0.001。例2455.7g/1547.3g/23℃ -> gammaA2.703 -> rhoA2.696；2320.0g/1463.7g/23℃ -> gammaA2.709 -> rhoA2.702；rhoA平均2.699。此顺序同时与5.1和5.2条顺序相符。",
+    "noSSDRequired": "仅表观相对密度、表观密度时T0304第4.8允许省略4.4、4.5表干操作，本项目不要求表干质量。",
+    "temperatureDifferenceBetweenTwoReadingsC": {
+      "verified": false,
+      "note": "已核验4.1/4.2规定23±2℃，未见两次读数相差≤1℃的额外限值，不应作为规范硬控。"
+    }
+  },
+  "mud": {
+    "method": "T 0310—2005 粗集料含泥量及泥块含量试验（JTG3432-2024保留方法编号）",
+    "clauses": "3表T0310-1、4.1、5.1、5.3、6.1",
+    "printedPages": [
+      49,
+      50,
+      51
+    ],
+    "pdfPages": [
+      55,
+      56,
+      57
+    ],
+    "formula": "(洗前烘干质量-洗后烘干恒重质量)/洗前烘干质量*100",
+    "resultFormula": "两份测定值算术平均值",
+    "precision": {
+      "singlePercent": 0.1,
+      "meanPercent": 0.1
+    },
+    "repeatabilityDifferencePercentagePoints": 0.2,
+    "soakHours": 2,
+    "dryingTemperatureC": 105,
+    "dryingTemperatureToleranceC": 5,
+    "drying": "按恒重判据，不设置未经核实的固定烘干小时数"
+  },
+  "clay": {
+    "method": "T 0310—2005",
+    "clauses": "3表T0310-1、4.2、5.2、5.3、6.2",
+    "printedPages": [
+      49,
+      50,
+      51
+    ],
+    "pdfPages": [
+      55,
+      56,
+      57
+    ],
+    "formula": "(初始4.75mm筛上质量-处理后2.36mm筛上烘干恒重质量)/初始4.75mm筛上质量*100",
+    "resultFormula": "两份测定值算术平均值",
+    "precision": {
+      "singlePercent": 0.1,
+      "meanPercent": 0.1
+    },
+    "repeatabilityDifferencePercentagePoints": 1.0,
+    "soakHours": 24,
+    "soakToleranceHours": 0.5,
+    "dryingTemperatureC": 105,
+    "dryingTemperatureToleranceC": 5,
+    "massControl": "表T0310-1规定缩分试样最低质量；泥块公式以4.75mm筛上质量m2为分母。保守培训生成时同时保证m2达到最低量，但需说明表中最低量严格指制备试样，非规范另列m2下限。"
+  },
+  "crush": {
+    "method": "T 0316—2024",
+    "clauses": "3.1、3.2、3.3、4.1、4.4、5.1、5.2、5.3、6.1、6.2",
+    "printedPages": [
+      84,
+      85
+    ],
+    "pdfPages": [
+      90,
+      91
+    ],
+    "preparedSpecimens": 3,
+    "preparedApproximateMassEachG": 3000,
+    "calibration": "第一份分三次装满金属筒，每层25次夯击，装满刮平称m0'并弃去；另两份正式试验各称m0'±5g；约3000g是准备量，不是正式试验的硬性最低质量。",
+    "calibrationMassToleranceG": 5,
+    "defaultForBridgeStructuralConcrete": {
+      "sizeMm": [
+        9.5,
+        19
+      ],
+      "removeNeedleFlakyParticles": true,
+      "loadKN": 200,
+      "loadingTimeMinutesRange": [
+        3,
+        5
+      ],
+      "holdSeconds": 5
+    },
+    "generalMethod": {
+      "sizeMm": [
+        9.5,
+        13.2
+      ],
+      "loadKN": 400,
+      "loadingTimeSeconds": 600,
+      "loadingTimeToleranceSeconds": 30,
+      "holdSeconds": 0
+    },
+    "dryingTemperatureC": 105,
+    "dryingTemperatureToleranceC": 5,
+    "dryingMaximumHours": 4,
+    "drying": "烘干至表面干燥，不是恒重法",
+    "lossFormula": "(试验前质量-2.36mm筛上质量-2.36mm筛下质量)/试验前质量*100",
+    "formula": "2.36mm筛下质量/(2.36mm筛上质量+2.36mm筛下质量)*100",
+    "precision": {
+      "lossPercent": 0.1,
+      "singlePercent": 0.1,
+      "meanPercent": 1
+    },
+    "resultFormula": "两份单值算术平均后修约至1%（整数）",
+    "maximumLossPercent": 0.5,
+    "repeatability": {
+      "formula": "abs(两份单值差) <= 两份单值算术平均*0.10",
+      "relativeMeanFraction": 0.1
+    },
+    "note": "判定依据JTG/T3650结构混凝土应明确200kN路径；不能将400kN所得结果与200kN类别限值无说明混用。"
+  },
+  "needle": {
+    "method": "T 0311—2005 规准仪法",
+    "clauses": "1、2.1表T0311-1、3表T0311-2、4.3表T0311-3、4.4、5",
+    "printedPages": [
+      55,
+      56,
+      57,
+      58
+    ],
+    "pdfPages": [
+      61,
+      62,
+      63,
+      64
+    ],
+    "formula": "各粒级挑出针状及片状颗粒总质量/试样总质量*100",
+    "precisionPercent": 0.1,
+    "specimens": 1,
+    "repeatabilityLimit": null,
+    "repeatabilityNote": "该方法未规定两份平均或重复允许差。不要把卡尺法T0312的两份要求移植到规准仪法。",
+    "deduplicate": "针片状颗粒总质量为针状或片状颗粒集合总量，不重复计同一颗粒；模板分列针质量与片质量时应按不重叠分拣填写。",
+    "sizeClassesMm": [
+      [
+        4.75,
+        9.5
+      ],
+      [
+        9.5,
+        16
+      ],
+      [
+        16,
+        19
+      ],
+      [
+        19,
+        26.5
+      ],
+      [
+        26.5,
+        31.5
+      ],
+      [
+        31.5,
+        37.5
+      ]
+    ],
+    "needleGaugeDistanceMm": [
+      17.1,
+      30.6,
+      42.0,
+      54.6,
+      69.6,
+      82.8
+    ],
+    "flakeGaugeSlotWidthMm": [
+      2.8,
+      5.1,
+      7.0,
+      9.1,
+      11.6,
+      13.8
+    ],
+    "above37_5": "T0311并非适用上限37.5mm；对大于37.5mm颗粒允许采用卡尺按表T0311-3设定：37.5~53针108.6/片18.1mm；53~63针139.2/片23.2mm；63~75针165.6/片27.6mm。但第一版模板六粒级功能只覆盖至37.5mm。"
+  },
+  "constantMass": {
+    "clause": "2.1.23 恒重",
+    "printedPages": [
+      4
+    ],
+    "pdfPages": [
+      10
+    ],
+    "minimumIntervalHours": 3,
+    "consecutiveWeighingsRequired": 2,
+    "maximumMassChangePercent": 0.1,
+    "definition": "烘干过程中，在规定温度条件下间隔不少于3h的连续两次称量，其质量变化不大于0.1%达到恒重。本次培训填写两次，第二次为恒重采用值。",
+    "mustHaveThreeWeighings": false,
+    "denominator": "条文本身未明确百分变化率分母取前次或后次；软件若取前次需标为实现约定。不要冒称标准公式。",
+    "dryingTemperatureC": 105,
+    "dryingTemperatureToleranceC": 5
+  },
+  "rounding": {
+    "precisionVerified": true,
+    "tieBreakRuleVerified": false,
+    "tieBreakNote": "上述方法条文明确精确位数。尚未在已核验条文中找到逢5取舍的明确通用约定；软件采用十进制四舍五入或GB/T8170半偶须明示，并避免JS二进制浮点toFixed造成边界偏差。",
+    "meanSequence": "依方法要求先获得单值再取算术平均并按最终精度修约；用户PDF样例可用于回归，不在真实原始数据中反向改动。"
+  },
+  "judgment": {
+    "clause": "JTG/T3650—2020表6.4.1",
+    "printedPages": [
+      40,
+      41
+    ],
+    "categories": {
+      "I": {
+        "crushedStoneCrushMaxPercent": 10,
+        "pebbleCrushMaxPercent": 12,
+        "needleMaxPercent": 5,
+        "mudMaxPercent": 0.5,
+        "clayMaxPercent": 0,
+        "apparentDensityMinGPerCm3": 2.6
+      },
+      "II": {
+        "crushedStoneCrushMaxPercent": 20,
+        "pebbleCrushMaxPercent": 14,
+        "needleMaxPercent": 10,
+        "mudMaxPercent": 1.0,
+        "clayMaxPercent": 0.2,
+        "apparentDensityMinGPerCm3": 2.6
+      },
+      "III": {
+        "crushedStoneCrushMaxPercent": 30,
+        "pebbleCrushMaxPercent": 16,
+        "needleMaxPercent": 15,
+        "mudMaxPercent": 1.5,
+        "clayMaxPercent": 0.5,
+        "apparentDensityMinGPerCm3": 2.6
+      }
+    },
+    "categorySelection": "2020版删除旧版按混凝土强度等级直接映射材料I/II/III类别的表注，类别应由使用者明确选择，不从C30/C60自动推断。",
+    "gradingClause": "表6.4.3（印刷42页）",
+    "continuous5to31_5CumulativeRetainedLimits": {
+      "37.5": [
+        0,
+        0
+      ],
+      "31.5": [
+        0,
+        5
+      ],
+      "19": [
+        15,
+        45
+      ],
+      "9.5": [
+        70,
+        90
+      ],
+      "4.75": [
+        90,
+        100
+      ],
+      "2.36": [
+        95,
+        100
+      ]
+    },
+    "sampleWarning": "用户31.5mm PDF展示混合两档碎石（16~31.5及5~16）；密度、质量控制的公称最大粒径不能被误解成每颗颗粒实际最大直径；该样例缺部分校准及浸泡时间等，不宜视为所有过程字段的完整合规示例。"
+  },
+  "trainingRecordDisplayPrecision": {
+    "basis": "原始称量的推荐显示位数取用户上传PDF样例；仪器规范多数规定相对感量，并未强制所有原始称量小数位。此为本培训模板约定。",
+    "rawInputMassDecimals": {
+      "sieve": 0,
+      "mud": 0,
+      "clay": 0,
+      "crush": 0,
+      "density": 1,
+      "needle": 1
+    },
+    "derivedMassDecimals": {
+      "sieveRecoveredTotal": 1,
+      "sieveLossG": 1,
+      "needleClassTotal": 1,
+      "needleOverallTotal": 1
+    },
+    "resultDecimals": {
+      "sieveRetained": 2,
+      "sieveCumulativeRetained": 2,
+      "sievePassing": 1,
+      "sieveMeanPassing": 1,
+      "sieveLossPercent": 2,
+      "densityRelative": 3,
+      "density": 3,
+      "densityMean": 3,
+      "waterDensity": 5,
+      "mudSingle": 1,
+      "mudMean": 1,
+      "claySingle": 1,
+      "clayMean": 1,
+      "crushSingle": 1,
+      "crushMean": 0,
+      "crushLossPercent": 1,
+      "needlePercent": 1
+    },
+    "balanceSensitivity": {
+      "sieve": "T0302 2.3：感量不大于称量质量0.1%",
+      "mudClay": "T0310 2.1：感量不大于称量质量0.1%",
+      "density": "T0304 2.1：感量不大于称量质量0.1%",
+      "needle": "T0311 2.3：感量不大于称量质量0.1%",
+      "crush": "T0316 2.3：称量不小于5kg，感量不大于1g"
+    },
+    "conflictResolution": "筛分损耗率用户样例显示1位，但T0302 6.1.1明确精确至0.01%，因此输出2位。"
+  },
+  "sieveSelection": {
+    "verifiedAt": "2026-11-25",
+    "sources": {
+      "method": {
+        "standard": "JTG 3432—2024",
+        "url": "https://xxgk.mot.gov.cn/jigou/glj/202403/P020241012606146067581.pdf",
+        "sieveSelectionClause": "T 0302—2024 2.1：方孔筛，孔径根据集料规格选用",
+        "sieveSelectionPrintedPage": 21,
+        "sieveSelectionPdfPage": 27,
+        "sizeDefinitionClause": "2.1.18最大粒径、2.1.19公称最大粒径",
+        "sizeDefinitionPrintedPage": 4,
+        "sizeDefinitionPdfPage": 10,
+        "massMinimumClause": "T 0302—2024 第3条、表T0302-1",
+        "massMinimumPrintedPage": 22,
+        "massMinimumPdfPage": 28,
+        "drySieveCalculationsClause": "T 0302—2024 4.7、6.1、6.3",
+        "drySieveCalculationsPrintedPages": [
+          23,
+          24
+        ],
+        "drySieveCalculationsPdfPages": [
+          29,
+          30
+        ]
+      },
+      "judgment": {
+        "standard": "JTG/T 3650—2020",
+        "url": "https://xxgk.mot.gov.cn/2020/jigou/glj/202006/P020200630665628060420.pdf",
+        "clause": "6.4.3、表6.4.3 粗集料的颗粒级配",
+        "printedPage": 42,
+        "pdfPage": 53,
+        "verification": "已逐格查阅官方PDF原页图像，不依赖文字提取的列对齐。"
+      }
+    },
+    "interpretation": {
+      "standardSelectionRule": "JTG3432 T0302第2.1要求孔径根据集料规格选用，没有统一要求所有粗集料试验都必须测同一组筛孔。",
+      "judgmentDataRequired": "若需按JTG/T3650表6.4.3对所选粒级作完整级配判定，至少应有该行全部列出累计筛余限值的筛孔数据。这里的至少应有是为完成该表判定所需数据的推论，不冒称T0302另列的强制筛孔清单。",
+      "trainingDefaultRule": "推荐默认筛组=所选表6.4.3行有数值限值的筛孔，按孔径从大到小排列，再加筛底。允许手动追加无判定限值的标准筛孔，用于训练或更细分布研究。",
+      "unboundedSieves": "表中空白格表示该粒级该筛孔没有在此表给定累计筛余限值；不是0%，不是0~100%的质量判定限值，也不是必须填写称量项。选用后可算通过率/筛余率，但显示“无判定限值/仅记录”。",
+      "topSieve": "默认含累计筛余0%的上限筛以记录超粒径颗粒。该筛的质量必须真实录入：为0则明确填0，留空应是缺失值，不自动当0。",
+      "pan": "筛底不是一个具备mm孔径的标准筛，不给级配判定限值。筛底质量参与回收总量和损耗率；筛余率/累计筛余率/通过率在原始记录中可显示/。",
+      "sizeNames": "5~20、5~25、5~40是3650表中粒级名称，不能据此把公称最大粒径输入20、25、40后随意插值最小质量；按标准实际方孔筛档对应19、26.5、37.5mm分别匹配。",
+      "classificationScope": "连续粒级与单粒粒级不同；16~31.5单粒粒级不可使用5~31.5连续粒级的限值。"
+    },
+    "grades": {
+      "5～16": {
+        "classification": "连续粒级",
+        "nominalMaximumSizeMm": 16,
+        "topCheckSieveMm": 19,
+        "smallestJudgmentSieveMm": 2.36,
+        "defaultSelectedSievesDescending": [
+          19,
+          16,
+          9.5,
+          4.75,
+          2.36,
+          "底"
+        ],
+        "cumulativeRetainedPercentLimits": {
+          "19": [
+            0,
+            0
+          ],
+          "16": [
+            0,
+            10
+          ],
+          "9.5": [
+            30,
+            60
+          ],
+          "4.75": [
+            85,
+            100
+          ],
+          "2.36": [
+            95,
+            100
+          ]
+        },
+        "passingPercentLimitsEquivalent": {
+          "19": [
+            100,
+            100
+          ],
+          "16": [
+            90,
+            100
+          ],
+          "9.5": [
+            40,
+            70
+          ],
+          "4.75": [
+            0,
+            15
+          ],
+          "2.36": [
+            0,
+            5
+          ]
+        },
+        "sieveMinimumMassPerSpecimenG": 1500,
+        "examplesOfOptionalUnboundedSievesMm": [
+          13.2
+        ]
+      },
+      "5～20": {
+        "classification": "连续粒级",
+        "nominalMaximumSizeMm": 19,
+        "topCheckSieveMm": 26.5,
+        "smallestJudgmentSieveMm": 2.36,
+        "defaultSelectedSievesDescending": [
+          26.5,
+          19,
+          9.5,
+          4.75,
+          2.36,
+          "底"
+        ],
+        "cumulativeRetainedPercentLimits": {
+          "26.5": [
+            0,
+            0
+          ],
+          "19": [
+            0,
+            10
+          ],
+          "9.5": [
+            40,
+            80
+          ],
+          "4.75": [
+            90,
+            100
+          ],
+          "2.36": [
+            95,
+            100
+          ]
+        },
+        "passingPercentLimitsEquivalent": {
+          "26.5": [
+            100,
+            100
+          ],
+          "19": [
+            90,
+            100
+          ],
+          "9.5": [
+            20,
+            60
+          ],
+          "4.75": [
+            0,
+            10
+          ],
+          "2.36": [
+            0,
+            5
+          ]
+        },
+        "sieveMinimumMassPerSpecimenG": 2000,
+        "examplesOfOptionalUnboundedSievesMm": [
+          16,
+          13.2
+        ]
+      },
+      "5～25": {
+        "classification": "连续粒级",
+        "nominalMaximumSizeMm": 26.5,
+        "topCheckSieveMm": 31.5,
+        "smallestJudgmentSieveMm": 2.36,
+        "defaultSelectedSievesDescending": [
+          31.5,
+          26.5,
+          16,
+          4.75,
+          2.36,
+          "底"
+        ],
+        "cumulativeRetainedPercentLimits": {
+          "31.5": [
+            0,
+            0
+          ],
+          "26.5": [
+            0,
+            5
+          ],
+          "16": [
+            30,
+            70
+          ],
+          "4.75": [
+            90,
+            100
+          ],
+          "2.36": [
+            95,
+            100
+          ]
+        },
+        "passingPercentLimitsEquivalent": {
+          "31.5": [
+            100,
+            100
+          ],
+          "26.5": [
+            95,
+            100
+          ],
+          "16": [
+            30,
+            70
+          ],
+          "4.75": [
+            0,
+            10
+          ],
+          "2.36": [
+            0,
+            5
+          ]
+        },
+        "sieveMinimumMassPerSpecimenG": 4000,
+        "examplesOfOptionalUnboundedSievesMm": [
+          19,
+          13.2,
+          9.5
+        ]
+      },
+      "5～31.5": {
+        "classification": "连续粒级",
+        "nominalMaximumSizeMm": 31.5,
+        "topCheckSieveMm": 37.5,
+        "smallestJudgmentSieveMm": 2.36,
+        "defaultSelectedSievesDescending": [
+          37.5,
+          31.5,
+          19,
+          9.5,
+          4.75,
+          2.36,
+          "底"
+        ],
+        "cumulativeRetainedPercentLimits": {
+          "37.5": [
+            0,
+            0
+          ],
+          "31.5": [
+            0,
+            5
+          ],
+          "19": [
+            15,
+            45
+          ],
+          "9.5": [
+            70,
+            90
+          ],
+          "4.75": [
+            90,
+            100
+          ],
+          "2.36": [
+            95,
+            100
+          ]
+        },
+        "passingPercentLimitsEquivalent": {
+          "37.5": [
+            100,
+            100
+          ],
+          "31.5": [
+            95,
+            100
+          ],
+          "19": [
+            55,
+            85
+          ],
+          "9.5": [
+            10,
+            30
+          ],
+          "4.75": [
+            0,
+            10
+          ],
+          "2.36": [
+            0,
+            5
+          ]
+        },
+        "sieveMinimumMassPerSpecimenG": 5000,
+        "examplesOfOptionalUnboundedSievesMm": [
+          26.5,
+          16,
+          13.2
+        ],
+        "userPdfSample": "用户PDF第1页采用37.5、31.5、19、9.5、4.75、2.36、底，恰与推荐默认选择一致；它并未把26.5和16列作必填。"
+      },
+      "5～40": {
+        "classification": "连续粒级",
+        "nominalMaximumSizeMm": 37.5,
+        "topCheckSieveMm": 53,
+        "smallestJudgmentSieveMm": 4.75,
+        "defaultSelectedSievesDescending": [
+          53,
+          37.5,
+          19,
+          9.5,
+          4.75,
+          "底"
+        ],
+        "cumulativeRetainedPercentLimits": {
+          "53": [
+            0,
+            0
+          ],
+          "37.5": [
+            0,
+            5
+          ],
+          "19": [
+            30,
+            65
+          ],
+          "9.5": [
+            70,
+            90
+          ],
+          "4.75": [
+            95,
+            100
+          ]
+        },
+        "passingPercentLimitsEquivalent": {
+          "53": [
+            100,
+            100
+          ],
+          "37.5": [
+            95,
+            100
+          ],
+          "19": [
+            35,
+            70
+          ],
+          "9.5": [
+            10,
+            30
+          ],
+          "4.75": [
+            0,
+            5
+          ]
+        },
+        "sieveMinimumMassPerSpecimenG": 6500,
+        "examplesOfOptionalUnboundedSievesMm": [
+          31.5,
+          26.5,
+          16,
+          13.2,
+          2.36
+        ],
+        "note": "2.36mm在本行无判定限值，不应强制采用5~31.5的95~100%要求；5~40表示公称37.5档，不能错用53mm档11000g最小质量。"
+      },
+      "16～31.5": {
+        "classification": "单粒粒级",
+        "nominalMaximumSizeMm": 31.5,
+        "topCheckSieveMm": 37.5,
+        "smallestJudgmentSieveMm": 4.75,
+        "defaultSelectedSievesDescending": [
+          37.5,
+          31.5,
+          16,
+          4.75,
+          "底"
+        ],
+        "cumulativeRetainedPercentLimits": {
+          "37.5": [
+            0,
+            0
+          ],
+          "31.5": [
+            0,
+            10
+          ],
+          "16": [
+            85,
+            100
+          ],
+          "4.75": [
+            95,
+            100
+          ]
+        },
+        "passingPercentLimitsEquivalent": {
+          "37.5": [
+            100,
+            100
+          ],
+          "31.5": [
+            90,
+            100
+          ],
+          "16": [
+            0,
+            15
+          ],
+          "4.75": [
+            0,
+            5
+          ]
+        },
+        "sieveMinimumMassPerSpecimenG": 5000,
+        "examplesOfOptionalUnboundedSievesMm": [
+          26.5,
+          19,
+          13.2,
+          9.5,
+          2.36
+        ],
+        "note": "4.75mm是本表该单粒级的明确下限检查筛（累计95~100），虽名称下限16mm，也不能只保留16筛而删除4.75筛。"
+      }
+    },
+    "calculationForAnySelectedStack": {
+      "order": "有效数字筛孔按从大到小排序，筛底独立作为最后一项；禁止重复筛孔。",
+      "recoveredTotalG": "所有选用筛孔分计筛余质量之和+筛底质量",
+      "fractionRetainedPercent": "该筛分计筛余质量/回收总量*100",
+      "cumulativeRetainedPercent": "从最上筛累计至当前筛的分计筛余率之和",
+      "passingPercent": "100-累计筛余率",
+      "lossPercent": "(筛前干燥总质量-回收总量)/筛前干燥总质量*100",
+      "omittingOptionalSieve": "不选某个无判定限值中间筛孔后，原本该孔可截留的颗粒将进入下一较小选用筛上；不可只是把旧行质量删除使质量凭空丢失。改变筛组时应清空并重新录入、重新生成，或按明确质量合并策略迁移并提示。",
+      "meanAndJudgment": "两份对应筛孔通过率平均并修约0.1%；累计筛余=100-平均通过率用于对照表限值。未完成所选粒级全部有限值筛孔数据时，不能判整体符合。"
+    },
+    "customTrainingConstraints": {
+      "crushInitialMassG": {
+        "min": 2660,
+        "max": 2800,
+        "origin": "用户自定义培训范围。培训试样与标定质量之差控制在2g以内"
+      },
+      "needleNonzeroMassG": {
+        "min": 14,
+        "allowZero": true,
+        "origin": "用户自定义培训生成约束，非规范最低质量；每个受约束针状/片状数值应为0或≥14g"
+      }
+    }
+  },
+  "userTrainingConstraints": {
+    "crushInitialMassG": [
+      2660,
+      2800
+    ],
+    "crushCalibrationToleranceG": 2,
+    "sieveGeneratedLossMaximumG": 5,
+    "needleGeneratedNonzeroMinimumG": 14,
+    "needleZeroMassAllowed": true,
+    "scope": "用户培训设置，不是规范统一限值。针片14g仅用于模拟生成；手工实际数据不因低于14g被判废。",
+    "needleGeneratedGrainPattern": {
+      "combinedMassOrder": "nonincreasing from the smallest to the largest sieve class",
+      "4.75-9.5": "flake > needle when nonzero",
+      "9.5-16": "flake > needle when nonzero",
+      "16-19": "needle > flake when nonzero",
+      "19-26.5": "needle > flake when nonzero",
+      "26.5-31.5": "needle=flake=0.0",
+      "31.5-37.5": "needle=flake=0.0",
+      "note": "User requested simulation convention; empty grain classes and zero targets may be zero. Manual measurements are not invalidated by this convention."
+    }
+  },
+  "simulationParallelVariation": {
+    "mudMaxDisplayedDifferencePercentagePoints": 0.2,
+    "clayMaxDisplayedDifferencePercentagePoints": 1.0,
+    "crushMaxDifferenceFractionOfSingleMean": 0.1,
+    "densityMaxRelativeDifference": 0.02,
+    "sieve": "Simulation uses symmetric differences scaled by each sieve’s retained share, up to 40% of that share before mass quantization and no more than 5 percentage points in the displayed passing rates.",
+    "verification": "Recalculate from quantized original masses; match target final mean and check raw and displayed differences.",
+    "boundary": "Variation shrinks near physical boundaries and may be zero."
+  }
+}

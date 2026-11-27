@@ -1,0 +1,284 @@
+{
+  "notes": [
+    "坐标全部为合并单元格左上角。原始数值单元格General格式，无公式。",
+    "只保留原模板值；培训标识、精度、有效版本依据由主应用覆盖。",
+    "水泥密度/流动度模板完整；流动度仅1条结果行，若要平行两次需应用续行/续页。",
+    ".xls隐藏合并区内A19重复试样重标签已丢弃，仅左上角值参与显示。"
+  ],
+  "cementCommon": {
+    "metadata": {
+      "institution": "C4",
+      "project": "C5",
+      "use": "C6",
+      "sampleInfo": "C7",
+      "testDate": "C8",
+      "environment": "K8",
+      "basis": "C9",
+      "judgementBasis": "K9",
+      "equipment": "C10",
+      "record": "N4"
+    },
+    "consistency": {
+      "rows": [
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "mass": "A",
+      "water": "B",
+      "bottomDistance": "C",
+      "result": "F14",
+      "capacity": 5
+    },
+    "leChatelier": {
+      "rows": [
+        13,
+        15
+      ],
+      "clipId": "H",
+      "abnormal": "I",
+      "A": "K",
+      "C": "L",
+      "expansion": "M",
+      "mean": "N13",
+      "difference": "P13",
+      "capacity": 2
+    },
+    "excluded": {
+      "patTest": [
+        "K18",
+        "N18"
+      ],
+      "strengthMixCells": [
+        "G20",
+        "K20",
+        "O20",
+        "G21",
+        "K21",
+        "O21"
+      ],
+      "strengthDateCells": [
+        "A26",
+        "B25",
+        "A29",
+        "B28"
+      ],
+      "strengthDataRows": [
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      "strengthLoadResultColumns": [
+        "E",
+        "G",
+        "K",
+        "L",
+        "M",
+        "N"
+      ],
+      "strengthMeanCells": [
+        "I25",
+        "O25",
+        "I28",
+        "O28"
+      ]
+    },
+    "remark": "A31",
+    "signatures": "A32"
+  },
+  "cementBlaine": {
+    "metadata": {
+      "institution": "C4",
+      "project": "C5",
+      "use": "C6",
+      "sampleInfo": "C7",
+      "testDate": "C8",
+      "environment": "K8",
+      "basis": "C9",
+      "judgementBasis": "K9",
+      "equipment": "C10",
+      "record": "O4"
+    },
+    "blaine": {
+      "rows": [
+        14,
+        15,
+        16
+      ],
+      "referenceRow": 14,
+      "sampleRows": [
+        15,
+        16
+      ],
+      "density": "B",
+      "bedVolume": "C",
+      "porosity": "E",
+      "mass": "G",
+      "temperature": "I",
+      "time": "J",
+      "viscosity": "L",
+      "area": "N",
+      "average": "P15",
+      "humidity": "D17"
+    },
+    "setting": {
+      "start": "A20",
+      "mass": "A24",
+      "water": "A28",
+      "rows": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "columnGroups": [
+        {
+          "sequence": "C",
+          "time": "D",
+          "reading": "F"
+        },
+        {
+          "sequence": "H",
+          "time": "I",
+          "reading": "K"
+        },
+        {
+          "sequence": "M",
+          "time": "N",
+          "reading": "P"
+        }
+      ],
+      "initial": "E30",
+      "final": "M30",
+      "capacity": 30
+    },
+    "flow": {
+      "diameter1": "A34",
+      "diameter2": "E34",
+      "mean": "I34",
+      "duration": "M34"
+    },
+    "density": {
+      "rows": [
+        37,
+        38
+      ],
+      "specimen": "A",
+      "liquidVolume": "C",
+      "temperature1": "E",
+      "mass": "G",
+      "totalVolume": "I",
+      "temperature2": "L",
+      "density": "N",
+      "mean": "P37",
+      "capacity": 2
+    },
+    "remark": "A40",
+    "signatures": "A41"
+  },
+  "cementFineness": {
+    "metadata": {
+      "institution": "C4",
+      "project": "C5",
+      "use": "C6",
+      "sampleInfo": "C7",
+      "testDate": "C8",
+      "environment": "K8",
+      "basis": "C9",
+      "judgementBasis": "K9",
+      "equipment": "C10",
+      "record": "N4"
+    },
+    "fineness": {
+      "rows": [
+        13,
+        14
+      ],
+      "sequence": "A",
+      "mass": "B",
+      "retained": "D",
+      "percent": "G",
+      "coefficient": "J13",
+      "corrected": "L",
+      "mean": "O13",
+      "humidity": "D15",
+      "sievingTimeCells": [
+        "M15",
+        "N15",
+        "O15"
+      ],
+      "capacity": 2
+    },
+    "setting": {
+      "start": "A18",
+      "mass": "A22",
+      "water": "A26",
+      "rows": [
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "columnGroups": [
+        {
+          "sequence": "C",
+          "time": "D",
+          "reading": "F"
+        },
+        {
+          "sequence": "H",
+          "time": "I",
+          "reading": "K"
+        },
+        {
+          "sequence": "M",
+          "time": "N",
+          "reading": "P"
+        }
+      ],
+      "initial": "E28",
+      "final": "M28",
+      "capacity": 30
+    },
+    "flow": {
+      "diameter1": "A32",
+      "diameter2": "E32",
+      "mean": "I32",
+      "duration": "M32"
+    },
+    "density": {
+      "rows": [
+        35,
+        36
+      ],
+      "specimen": "A",
+      "liquidVolume": "C",
+      "temperature1": "E",
+      "mass": "G",
+      "totalVolume": "I",
+      "temperature2": "L",
+      "density": "N",
+      "mean": "P35",
+      "capacity": 2
+    },
+    "remark": "A38",
+    "signatures": "A39"
+  }
+}

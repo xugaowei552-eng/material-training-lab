@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="水运工程碎石试验模拟培训、原始记录计算和模板预览">
+  <title>水运碎石 · 材料试验训练台</title>
+  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="fine.css?v=2">
+  <link rel="stylesheet" href="water.css?v=2">
+<link rel="stylesheet" href="workbench.css?v=1"></head>
+<body class="lab-shell">
+  <aside class="sidebar"></aside>
+  <div class="app"><header class="topbar"></header>
+    <main>
+      <div class="page-head"></div>
+      <div class="context-bar">
+        <label class="type-control">样品规格 <select id="water-grade" aria-label="样品规格"></select></label>
+        <div class="divider"></div><span>混合后试样</span><span class="context-end">草稿自动保存</span>
+      </div>
+      <section id="content" aria-label="水运碎石工作区"></section>
+
+    </main>
+  </div>
+  <div id="toast" role="status"></div>
+  <dialog id="sample-dialog"><h3>载入培训样板</h3><p>样板数据将替换当前水运碎石草稿。</p><form method="dialog"><button class="btn" autofocus value="cancel">取消</button><button class="btn primary" value="load">载入样板</button></form></dialog>
+  <script type="module" src="water-app.js?v=7"></script>
+</body>
+</html>

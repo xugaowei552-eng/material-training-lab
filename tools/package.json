@@ -1,0 +1,16 @@
+{
+  "name": "aggregate-training-lab-maintenance",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:offline": "node build-offline.mjs",
+    "test:offline": "node check-offline.mjs",
+    "test:water-sand": "node check-water-sand.mjs"
+  },
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "fflate": "0.8.2",
+    "jsdom": "26.1.0"
+  },
+  "engines": {"node": ">=22"}
+}

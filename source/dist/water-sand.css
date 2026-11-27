@@ -1,0 +1,20 @@
+.sand-table th { min-width: 66px; }
+.sand-table input, .sand-table select { width: 76px; max-width: 100%; }
+.sand-table td { font-variant-numeric: tabular-nums; }
+.sand-preview { overflow-x: auto; }
+.sand-preview .sheet-cell span { white-space: pre-wrap; overflow-wrap: anywhere; }
+.sand-target-action { margin-top: 14px; }
+.sand-table select { padding: 5px; border: 1px solid #dce4e6; border-radius: 4px; background: white; }
+.sand-table .mb-outcome { width: 150px; }
+.generation-error { border-color: #f1debc; color: #9c7139; background: #fff7ed; }
+.sand-rules { padding-left: 20px; }
+.sand-rules li + li { margin-top: 8px; }
+
+@media print {
+  @page { size: A4 portrait; margin: 8mm; }
+  body.sand-print .context-bar, body.sand-print .lab-preview-toolbar { display: none !important; }
+  .sand-preview { overflow: visible; }
+  .sand-preview .print-sheet { break-after: page; width: auto; zoom: 1; }
+  .sand-preview .print-sheet:last-child { break-after: auto; }
+  .sand-preview .sheet-grid { zoom: .73; }
+}
