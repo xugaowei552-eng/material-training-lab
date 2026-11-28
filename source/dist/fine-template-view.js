@@ -15,7 +15,7 @@ export function templateValues(s,o,templates,keys){
  }else{for(let row=15;row<=21;row++)for(const col of 'BCDEFGHIJ')a[col+row]='/';for(const r of [12,23,24,25]){a['B'+r]='/';a['F'+r]='/'}a.C26=a.E26=a.I26='/';}
  for(const [k,start]of [['mud',30],['clay',35]]){
   a[k==='mud'?'D27':'D32']=keys.includes(k)?k==='mud'?'2h':'24h±0.5h':'/';a[k==='mud'?'H27':'H32']=keys.includes(k)?'105±5℃；恒重间隔≥3h':'/';
-  for(let g=0;g<2;g++){const r=s[k][g],row=start+g;for(const [col,v]of [['B',r.before],['D',r.checks[0]],['E',r.checks[1]]])a[col+row]=keys.includes(k)?fmt(v):'/';a['H'+row]=keys.includes(k)?fmt(o[k][g].value,2):'/'}a['I'+start]=keys.includes(k)?fmt(o[k+'Mean']):'/';
+  for(let g=0;g<2;g++){const r=s[k][g],row=start+g;for(const [col,v]of [['B',r.before],['D',r.checks[0]],['E',r.checks[1]],['G',r.after]])a[col+row]=keys.includes(k)?fmt(v):'/';a['H'+row]=keys.includes(k)?fmt(o[k][g].value,2):'/'}a['I'+start]=keys.includes(k)?fmt(o[k+'Mean']):'/';
  }
  if(keys.includes('density')){b.F15='24h±0.5h';b.O15='105±5℃；间隔≥3h';for(let g=0;g<2;g++){const r=s.density[g],v=o.density[g],row=18+g,rr=21+g;for(const [col,x]of [['B',r.checks[0]],['D',r.checks[1]],['H',r.dry],['J',r.bottle],['M',r.full]])b[col+row]=fmt(x);b['P'+row]=fmt(r.t,0);b['B'+rr]=fmt(v.rho,5);b['E'+rr]=fmt(v.relative,3);b['L'+rr]=fmt(v.value,3)}b.H21=fmt(o.relativeMean,3);b.O21=fmt(o.densityMean,3)}
  if(keys.includes('bulk')){for(let g=0;g<2;g++){const r=s.bulk[g],row=12+g;for(const [col,v]of [['B',r.volume],['E',r.cup],['H',r.full],['K',o.bulk[g].value]])c[col+row]=fmt(v,3)}c.N12=fmt(o.bulkMean,3)}

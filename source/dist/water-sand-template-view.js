@@ -68,8 +68,8 @@ function washValues(v,s,out,key,start,columns) {
 function densityValues(v,s,o,keys) {
   if (keys.includes('density')) {
     v.E11='24 h'; v.P11='烘干至恒重';
-    s.density.forEach((r,i) => cells(v,14+i,{B:`${fmt(r.checks[0])} / ${fmt(r.checks[1])}`,E:fmt(r.bottle),I:fmt(r.full),L:fmt(r.t1,0),
-      O:fmt(r.t2,0),R:fmt(o.density.rows[i].alpha,3),T:fmt(o.density.values[i],0)}));
+    s.density.forEach((r,i) => cells(v,14+i,{B:fmt(r.checks[0]),D:fmt(r.checks[1]),G:fmt(r.dry),I:fmt(r.bottle),K:fmt(r.full),N:fmt(r.t1,0),
+      P:fmt(r.t2,0),R:fmt(o.density.rows[i].alpha,3),T:fmt(o.density.values[i],0)}));
     v.V14=fmt(o.density.value,0);
   }
   if (keys.includes('bulk')) {
