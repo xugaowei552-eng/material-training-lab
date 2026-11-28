@@ -52,6 +52,7 @@ function gradingCurve(type,zone,want,random){
  }throw Error('该细度模数与所选级配区无法同时生成，请调整目标或级配区');
 }
 function validate(t,keys){for(const k of keys){if(k==='sieve'){if(t.sieveMode==='passing'){if(!Array.isArray(t.passing)||t.passing.length!==6||t.passing.some((v,i)=>!finite(v)||v<0||v>100||q(Number(v),1)!==Number(v)||i>0&&Number(v)>Number(t.passing[i-1])))throw Error('逐筛目标须为从大孔到小孔不增加的0～100%通过率，保留1位小数')}else if(!finite(t.fm)||t.fm<=0||t.fm>=5||q(Number(t.fm),1)!==Number(t.fm))throw Error('目标细度模数须为0～5之间的1位小数');}else{const v=Number(t[k]),d=DECIMALS[k];if(!finite(t[k])||q(v,d)!==v||v<0||(k==='density'?(v<=1.1||v>=5):k==='bulk'?(v<=.2||v>=3):v>100))throw Error(`${LABELS[k]}目标无效；密度保留3位，含泥/泥块平均保留1位小数`)}}}
+export const TRAINING_DIFF_LIMITS={mud:.25,clay:.15};
 export function generate(base,targets,selection=base.selected,random=Math.random){
  const keys=[...new Set(typeof selection==='string'?[selection]:selection)];if(!keys.length||keys.some(k=>!available(base.meta.type).includes(k)))throw Error('请选择适用于当前砂种的参数');validate(targets,keys);
  if(keys.includes('sieve')&&base.meta.category==='I'&&Number(base.meta.zone)!==2)throw Error('Ⅰ类砂按表6.3.4-2须选2区，请先修改级配区或类别');
@@ -72,7 +73,7 @@ export function generate(base,targets,selection=base.selected,random=Math.random
    }else if(key==='bulk'){
     const half=pick(.001,.016);s.bulk=[0,1].map((_,g)=>({cup:.384,volume:1.013,full:q(.384+(Number(targets.bulk)+(g?half:-half))*1.013,3)}));
    }else{
-    const target=Number(targets[key]),cap=key==='mud'?.5:1.5,half=Math.min(target,100-target,cap/2)*pick(.12,.95),center=target===0||target===100?target:target+pick(-.018,.018);
+    const target=Number(targets[key]),cap=TRAINING_DIFF_LIMITS[key],half=Math.min(target,100-target,cap/2)*pick(.1,.92),center=target===0||target===100?target:target+pick(-.018,.018);
     s[key]=[0,1].map((_,g)=>{const before=q(pick(key==='mud'?400:200,key==='mud'?440:240)),want=Math.max(0,Math.min(100,center+(g?half:-half))),after=q(before*(1-want/100));return {before,after,checks:dryingReadings(after,1,before),interval:3}});
    }
    const o=calculate(s);if(o.issues.some(x=>x.type===key))continue;
@@ -81,7 +82,10 @@ export function generate(base,targets,selection=base.selected,random=Math.random
     if(!sievePairWithinLimit(first.map(r=>r.cum),second.map(r=>r.cum))||!sievePairWithinLimit(first.map(r=>r.pass),second.map(r=>r.pass)))continue;
     if(targets.sieveMode==='passing'){if(o.sieve.meanPass.some((v,i)=>Math.abs(v-Number(targets.passing[i]))>.100001)||o.sieve.meanCum.some((v,i)=>Math.abs(v-(100-Number(targets.passing[i])))>.100001))continue}else if(o.sieveMean!==Number(targets.fm))continue;
     if(o.sieveJudgment!=='符合')continue;
-   }else if(o[key+'Mean']!==Number(targets[key]))continue;
+   }else{
+    if(o[key+'Mean']!==Number(targets[key]))continue;
+    if((key==='mud'||key==='clay')&&o[key+'Diff']>TRAINING_DIFF_LIMITS[key]+1e-8)continue;
+   }
    result[key]=s[key];accepted=true;break;
   }
   if(!accepted)throw Error(`${LABELS[key]}目标暂不能按当前称量精度及平行差生成，请调整目标${key==='sieve'?'或级配区':''}`);

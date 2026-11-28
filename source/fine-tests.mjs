@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {sample,calculate,generate,TARGETS,defaults,available,BOTTLES,ranges,q,clone} from './dist/fine-calc.js';
+import {sample,calculate,generate,TARGETS,TRAINING_DIFF_LIMITS,defaults,available,BOTTLES,ranges,q,clone} from './dist/fine-calc.js';
 import {templateValues,renderTemplate} from './dist/fine-template-view.js';
 let seed=873453;const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
 const clean=(s,keys)=>{const o=calculate(s);assert.deepEqual(o.issues.filter(x=>keys.includes(x.type)),[]);return o};
@@ -15,7 +15,7 @@ for(const type of ['natural','manufactured'])for(const zone of [1,2,3])for(const
 const pairSets={mud:new Set(),clay:new Set(),density:new Set(),bulk:new Set()};
 for(const type of ['natural','manufactured'])for(let i=0;i<160;i++){
  const s=sample(type),t={...TARGETS,density:[2.500,2.600,2.660,2.700,2.850][i%5],bulk:[1.300,1.400,1.500,1.600][i%4],mud:[0,.3,1.4,3.0,5.0][i%5],clay:[0,.1,.5,1.0,2.0][i%5]},keys=defaults(type),next=generate(s,t,keys,random),o=clean(next,keys);
- for(const k of keys){assert.equal(o[k+'Mean'],k==='sieve'?t.fm:t[k]);if(k!=='sieve')assert(o[k+'Diff']<=o[k+'Limit']+1e-8)}
+ for(const k of keys){assert.equal(o[k+'Mean'],k==='sieve'?t.fm:t[k]);if(k!=='sieve')assert(o[k+'Diff']<=o[k+'Limit']+1e-8);if(TRAINING_DIFF_LIMITS[k])assert(o[k+'Diff']<=TRAINING_DIFF_LIMITS[k]+1e-8,`${k} diff ${o[k+'Diff']} > ${TRAINING_DIFF_LIMITS[k]}`)}
  for(const r of next.density){assert(r.dry>=322&&r.dry<=325);assert(BOTTLES.includes(r.baseline));assert(Math.abs(r.bottle-r.baseline)<=.200001);assert.equal(q(r.bottle),r.bottle);assert.equal(q(r.full),r.full)}assert.notEqual(next.density[0].baseline,next.density[1].baseline);
  if(type==='manufactured')for(const r of next.bulk){assert.equal(r.cup,.384);assert.equal(r.volume,1.013);assert.equal(q(r.full,3),r.full)}
  if(t.density===2.660)pairSets.density.add(o.density.map(x=>x.value).join('/'));if(t.mud===1.4)pairSets.mud.add(o.mud.map(x=>x.value).join('/'));if(t.clay===.5)pairSets.clay.add(o.clay.map(x=>x.value).join('/'));if(t.bulk===1.5&&type==='manufactured')pairSets.bulk.add(o.bulk.map(x=>x.value).join('/'));cases++;

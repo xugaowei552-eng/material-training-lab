@@ -624,6 +624,11 @@
       "calibratedVolumeL": 1.013,
       "source": "用户样例/已确认培训器具配置；规范仅规定容量筒约1L并经标定，不固定为此质量与容积"
     },
+    "generatedParallelDiffMaxPercentagePoints": {
+      "mud": 0.25,
+      "clay": 0.15,
+      "source": "用户指定培训生成单值差上限，独立于规范允许差（含泥0.50、泥块1.50个百分点）"
+    },
     "generatedRecords": "始终标识模拟培训用，不修改或伪装真实原始试验数据。"
   },
   "rounding": {
