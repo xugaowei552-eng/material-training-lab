@@ -2,7 +2,7 @@ import {mountWorkbench, activateWorkbenchView, recordLayout, methodActions, gene
 import {calculate, createSample, defaultTargets, generate, blankSieve, nominalMaximum,
   specimenMinimum, specimenMinimumSizes, specimenMassRange, specimenMassSizes, specimenMassKeys,
   grades, bins, keys, labels, limits, precision, units, rockNames, maximumCrushTarget,
-  restoreDryingRecords, dryingAdoptedPath} from './water-calc.js?v=3';
+  restoreDryingRecords, dryingAdoptedPath, defaultTiming} from './water-calc.js?v=3';
 import {esc, fmt} from './fine-template-view.js?v=2';
 import {renderWaterPreview} from './water-template-view.js?v=4';
 mountWorkbench('water');
@@ -20,6 +20,15 @@ let templates = [];
 let templateError = '';
 let toastTimer;
 
+function ensureTiming(s) {
+  const defs = defaultTiming();
+  s.timing ??= {};
+  for (const k of ['density', 'mud', 'clay']) {
+    s.timing[k] = { soak: s.timing[k]?.soak || defs[k].soak, dry: s.timing[k]?.dry || defs[k].dry };
+  }
+  return s;
+}
+
 function freshSample() {
   const sample = createSample();
   sample.meta.date = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(new Date());
@@ -31,7 +40,7 @@ function restore() {
     const saved = JSON.parse(localStorage.getItem(storageKey));
     if (saved?.meta && Object.hasOwn(grades,saved.meta.grade) && saved.sieve?.rows?.length === grades[saved.meta.grade].length+1 &&
         saved.sieve.mass?.length === 2 && saved.density?.length === 2 && saved.mud?.length === 2 &&
-        saved.clay?.length === 2 && saved.crush?.length === 3 && saved.needle?.rows?.length === 6 && saved.timing) return restoreDryingRecords(saved);
+        saved.clay?.length === 2 && saved.crush?.length === 3 && saved.needle?.rows?.length === 6 && saved.timing) return ensureTiming(restoreDryingRecords(saved));
   } catch {}
   return freshSample();
 }

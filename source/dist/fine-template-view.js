@@ -1,4 +1,4 @@
-import {SIZES,LABELS,q} from './fine-calc.js';
+import {SIZES,LABELS,q,syncDryTime} from './fine-calc.js';
 export const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const fmt=(v,d=1)=>Number.isFinite(Number(v))&&v!==''&&v!==null&&v!==undefined?Number(v).toFixed(d):'—';
 export function templateValues(s,o,templates,keys){
@@ -14,10 +14,10 @@ export function templateValues(s,o,templates,keys){
   a.C26=fmt(o.sieve.fm[0],2);a.E26=fmt(o.sieve.fm[1],2);a.I26=fmt(o.sieveMean);
  }else{for(let row=15;row<=21;row++)for(const col of 'BCDEFGHIJ')a[col+row]='/';for(const r of [12,23,24,25]){a['B'+r]='/';a['F'+r]='/'}a.C26=a.E26=a.I26='/';}
  for(const [k,start]of [['mud',30],['clay',35]]){
-  a[k==='mud'?'D27':'D32']=keys.includes(k)?k==='mud'?'2h':'24h±0.5h':'/';a[k==='mud'?'H27':'H32']=keys.includes(k)?'105±5℃；恒重间隔≥3h':'/';
+  a[k==='mud'?'D27':'D32']=keys.includes(k)?(s.timing?.[k]?.soak||(k==='mud'?'2h5min':'24h8min')):'/';a[k==='mud'?'H27':'H32']=keys.includes(k)?syncDryTime(s[k],s.timing?.[k]?.dry):'/';
   for(let g=0;g<2;g++){const r=s[k][g],row=start+g;for(const [col,v]of [['B',r.before],['D',r.checks[0]],['E',r.checks[1]],['G',r.after]])a[col+row]=keys.includes(k)?fmt(v):'/';a['H'+row]=keys.includes(k)?fmt(o[k][g].value,2):'/'}a['I'+start]=keys.includes(k)?fmt(o[k+'Mean']):'/';
  }
- if(keys.includes('density')){b.F15='24h±0.5h';b.O15='105±5℃；间隔≥3h';for(let g=0;g<2;g++){const r=s.density[g],v=o.density[g],row=18+g,rr=21+g;for(const [col,x]of [['B',r.checks[0]],['D',r.checks[1]],['H',r.dry],['J',r.bottle],['M',r.full]])b[col+row]=fmt(x);b['P'+row]=fmt(r.t,0);b['B'+rr]=fmt(v.rho,5);b['E'+rr]=fmt(v.relative,3);b['L'+rr]=fmt(v.value,3)}b.H21=fmt(o.relativeMean,3);b.O21=fmt(o.densityMean,3)}
+ if(keys.includes('density')){b.F15=s.timing?.density?.soak||'22h5min+2h3min';b.O15=syncDryTime(s.density,s.timing?.density?.dry);for(let g=0;g<2;g++){const r=s.density[g],v=o.density[g],row=18+g,rr=21+g;for(const [col,x]of [['B',r.checks[0]],['D',r.checks[1]],['H',r.dry],['J',r.bottle],['M',r.full]])b[col+row]=fmt(x);b['P'+row]=fmt(r.t,0);b['B'+rr]=fmt(v.rho,5);b['E'+rr]=fmt(v.relative,3);b['L'+rr]=fmt(v.value,3)}b.H21=fmt(o.relativeMean,3);b.O21=fmt(o.densityMean,3)}
  if(keys.includes('bulk')){for(let g=0;g<2;g++){const r=s.bulk[g],row=12+g;for(const [col,v]of [['B',r.volume],['E',r.cup],['H',r.full],['K',o.bulk[g].value]])c[col+row]=fmt(v,3)}c.N12=fmt(o.bulkMean,3)}
  a.A38=`模拟培训用；仅填${keys.filter(k=>['sieve','mud','clay'].includes(k)).map(k=>LABELS[k]).join('、')}。${m.zone}区，${m.category}类；三次称量为练习数据，末两次间隔见填写页。`;a.A39='试验：培训练习　　复核：/　　签名：/';b.A33='模拟培训用；仅容量瓶法表观密度。瓶加水基准按培训器具配置，未经实际称量。';b.A34='试验：培训练习　　复核：/　　签名：/';c.A32='模拟培训用；仅松散堆积密度。容量筒0.384kg、1.013L为指定培训设置。';c.A33='试验：培训练习　　复核：/　　签名：/';
  return maps;

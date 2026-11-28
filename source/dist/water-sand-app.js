@@ -2,7 +2,7 @@ import {mountWorkbench, activateWorkbenchView, recordLayout, methodActions, gene
 import {dryingAdoptedPath, restoreDryingRecords} from './calc.js?v=8';
 import {TYPES, LABELS, SIEVES, DECIMALS, UNITS, ENGINEERING, CUP, VOLUME, WASH_MASS, CLAY_MASS, MB_MASS, CHLORIDE_MASS, BOTTLES,
   DENSITY_TEMPERATURE, MB_MAX_ADDITIONS, available, basis, calculate, generate, mbAdditions, powderLimit,
-  ranges, sample, sandClass, sieveMass, starterTargets} from './water-sand-calc.js?v=3';
+  ranges, sample, sandClass, sieveMass, starterTargets, defaultTiming} from './water-sand-calc.js?v=3';
 import {esc, fmt} from './fine-template-view.js?v=2';
 import {previewHtml} from './water-sand-template-view.js?v=4';
 
@@ -37,6 +37,15 @@ const templates = await fetch('./water-sand-templates.json?v=3').then(response=>
   throw error;
 });
 
+function ensureTiming(s) {
+  const defs = defaultTiming();
+  s.timing ??= {};
+  for (const k of ['density','mud','clay','powder']) {
+    s.timing[k] = { soak: s.timing[k]?.soak || defs[k].soak, dry: s.timing[k]?.dry || defs[k].dry };
+  }
+  return s;
+}
+
 function newDraft(type) {
   const draft = sample(type);
   draft.targets.mode = 'passing';
@@ -50,7 +59,7 @@ try {
     const draft=saved?.drafts?.[candidate];
     if (draft?.state?.meta?.type!==candidate || !Array.isArray(draft.state.selected) ||
         !draft.state.selected.every(k=>available(candidate).includes(k)) || !Array.isArray(draft.targets?.passing)) continue;
-    try { restoreDryingRecords(draft.state, ['density','mud','clay','powder']); calculate(draft.state); draft.targets.mode='passing'; drafts[candidate]=draft; } catch {}
+    try { ensureTiming(restoreDryingRecords(draft.state, ['density','mud','clay','powder'])); calculate(draft.state); draft.targets.mode='passing'; drafts[candidate]=draft; } catch {}
   }
   if (types.includes(saved?.type)) type=saved.type;
 } catch {}
@@ -133,8 +142,15 @@ function sieveForm(o) {
     ['筛孔 / mm','第1组筛余 / g','分计 / %','累计 / %','第2组筛余 / g','分计 / %','累计 / %','平均累计 / %','平均通过 / %','累计范围 / %'],body);
 }
 
+function timingFields(k) {
+  const t = state.timing?.[k] ?? defaultTiming()[k];
+  const soak = k==='powder' ? '' : `<label class="field">浸泡时间<input type="text" aria-label="${LABELS[k]}浸泡时间" data-path="timing.${k}.soak" value="${esc(t.soak)}"></label>`;
+  const dry = `<label class="field">烘干时间<input type="text" aria-label="${LABELS[k]}烘干时间" data-path="timing.${k}.dry" value="${esc(t.dry)}"></label>`;
+  return `<div class="card-body field-grid">${soak}${dry}</div>`;
+}
+
 function densityForm(o) {
-  return table(['组次','第一次烘干称量 / g','第二次烘干称量 / g（恒重）','瓶＋水 / g','瓶＋水＋砂 / g','静置前 / ℃','静置后 / ℃','温度修正系数'],
+  return timingFields('density') + table(['组次','第一次烘干称量 / g','第二次烘干称量 / g（恒重）','瓶＋水 / g','瓶＋水＋砂 / g','静置前 / ℃','静置后 / ℃','温度修正系数'],
     state.density.map((r,i)=>row([cell(i+1),
       ...r.checks.map((mass,j)=>cell(numeric(`第${i+1}组第${j+1}次烘干称量`,`density.${i}.checks.${j}`,mass))),
       ...Object.entries({bottle:'瓶加水',full:'瓶水砂',t1:'静置前水温',t2:'静置后水温'}).map(([field,label])=>
@@ -152,7 +168,7 @@ function washForm() {
   const mass=tab==='clay'?CLAY_MASS:WASH_MASS;
   const count=tab==='mud'&&state.meta.basis==='jts' ?
     `<div class="card-body"><label class="field">用于判定的总含泥量 / %（按项目口径填写）${numeric('用于判定的总含泥量','meta.totalMud',state.meta.totalMud??'')}</label></div>` : '';
-  return count+table(['组次','试验前烘干质量 / g','第一次烘干称量 / g','第二次烘干称量 / g','恒重采用值 / g'],state[tab].map((r,i)=>row([
+  return timingFields(tab)+count+table(['组次','试验前烘干质量 / g','第一次烘干称量 / g','第二次烘干称量 / g','恒重采用值 / g'],state[tab].map((r,i)=>row([
     cell(i+1),cell(`<span data-before="${tab}">${fmt(mass)}</span>`),...r.checks.map((v,j)=>cell(numeric(`第${i+1}组第${j+1}次称量`,`${tab}.${i}.checks.${j}`,v))),
     result(computed(`${tab}.after.${i}`,r.after))
   ])));

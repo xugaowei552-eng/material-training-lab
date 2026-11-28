@@ -29,5 +29,5 @@ button:disabled{opacity:.55;cursor:progress}
 .coarse-density-table td{padding:8px 4px}
 .coarse-density-table td.result{min-width:58px;padding-right:8px}
 .coarse-density-table input{width:76px;min-width:70px;padding:6px 6px}
-.coarse-density-table input[data-path$=".interval"]{width:54px;min-width:50px}
+.coarse-density-table input[data-path$=".interval"],.data-table input.duration-input{width:78px;min-width:72px;text-align:center;padding:6px 5px}
 .coarse-density-table select{width:52px;min-width:48px;padding:6px 3px;border:1px solid #dce4e6;border-radius:4px;background:#fff;color:#173d39;font-size:12px;text-align:center}

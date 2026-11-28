@@ -1,5 +1,5 @@
-import {roundEven as q,mean,finite,water,clone,sieveCurves,sievePairWithinLimit,dryingPair,dryingReadings,dryingStable,restoreDryingRecords,dryingAdoptedPath} from './calc.js';
-export {q,mean,finite,water,clone,restoreDryingRecords,dryingAdoptedPath};
+import {roundEven as q,mean,finite,water,clone,sieveCurves,sievePairWithinLimit,dryingPair,dryingReadings,dryingStable,restoreDryingRecords,dryingAdoptedPath,parseDurationHours,formatIntervalDisplay,syncDryTime,randomDryDuration,randomMudSoakDuration,randomClaySoakDuration,randomDensitySoakDuration,defaultTiming} from './calc.js';
+export {q,mean,finite,water,clone,restoreDryingRecords,dryingAdoptedPath,formatIntervalDisplay,syncDryTime,defaultTiming};
 export const SIZES=[4.75,2.36,1.18,.6,.3,.15,'底'];
 export const LABELS={sieve:'筛分',density:'表观密度',mud:'含泥量',clay:'泥块含量',bulk:'堆积密度'};
 export const DECIMALS={sieve:1,density:3,mud:1,clay:1,bulk:3};
@@ -12,8 +12,9 @@ export function classification(f){return f>=3.1&&f<=3.7?'粗砂':f>=2.3&&f<=3?'�
 export const TARGETS={sieveMode:'fm',fm:2.8,density:2.660,mud:1.4,clay:.5,bulk:1.500,passing:[97,85,65,43,18,5]};
 export function sample(type='natural'){
  const manufactured=type==='manufactured';
- const s={meta:{type,zone:2,category:'II',org:'试验检测培训中心',project:'细集料模拟培训',part:'新员工练习',sample:manufactured?'TRAIN-JZS-0001':'TRAIN-TRS-0001',record:'XL-TRAIN-0001',date:'2026-11-25',quantity:'25 kg',status:'干燥、洁净'},selected:defaults(type),sieve:{m:manufactured?[507.9,511.1]:[513.7,507.5],rows:manufactured?[[0,0],[41.9,45.4],[154,154.1],[112.9,111.2],[91.6,88.8],[50.1,52.4],[57.1,58.7]]:[[15.8,14.4],[61,58.1],[116.5,111.3],[107.2,103.1],[148.4,151.2],[57.4,63],[6.5,6.1]]},density:manufactured?[{dry:324.7,bottle:637.1,full:840.4,t:23},{dry:324.8,bottle:626.5,full:829.5,t:23}]:[{dry:324.8,bottle:645.1,full:848.4,t:23},{dry:324.9,bottle:682.1,full:884.8,t:23}],mud:[{before:417.6,after:412.4},{before:412.6,after:406.1}],clay:[{before:206.1,after:204.8},{before:209.4,after:208.5}],bulk:[{cup:.384,volume:1.013,full:1.896},{cup:.384,volume:1.013,full:1.911}]};
- for(const k of ['density','mud','clay'])for(const r of s[k]){const x=r.dry??r.after;r.checks=dryingReadings(x,1,k==='density'?325:r.before);r.interval=3}
+ const timing=defaultTiming();
+ const s={meta:{type,zone:2,category:'II',org:'试验检测培训中心',project:'细集料模拟培训',part:'新员工练习',sample:manufactured?'TRAIN-JZS-0001':'TRAIN-TRS-0001',record:'XL-TRAIN-0001',date:'2026-11-25',quantity:'25 kg',status:'干燥、洁净'},selected:defaults(type),timing:{density:timing.density,mud:timing.mud,clay:timing.clay},sieve:{m:manufactured?[507.9,511.1]:[513.7,507.5],rows:manufactured?[[0,0],[41.9,45.4],[154,154.1],[112.9,111.2],[91.6,88.8],[50.1,52.4],[57.1,58.7]]:[[15.8,14.4],[61,58.1],[116.5,111.3],[107.2,103.1],[148.4,151.2],[57.4,63],[6.5,6.1]]},density:manufactured?[{dry:324.7,bottle:637.1,full:840.4,t:23},{dry:324.8,bottle:626.5,full:829.5,t:23}]:[{dry:324.8,bottle:645.1,full:848.4,t:23},{dry:324.9,bottle:682.1,full:884.8,t:23}],mud:[{before:417.6,after:412.4},{before:412.6,after:406.1}],clay:[{before:206.1,after:204.8},{before:209.4,after:208.5}],bulk:[{cup:.384,volume:1.013,full:1.896},{cup:.384,volume:1.013,full:1.911}]};
+ for(const k of ['density','mud','clay'])for(const r of s[k]){const x=r.dry??r.after;r.checks=dryingReadings(x,1,k==='density'?325:r.before);r.interval=s.timing[k].dry}
  return s;
 }
 export function calculate(s){
@@ -21,7 +22,7 @@ export function calculate(s){
  const n=x=>finite(x)?Number(x):NaN;
  const positive=(x,k,label,zero=false)=>{if(!finite(x)||n(x)<0||(!zero&&n(x)===0))issue(k,label+'须为有效'+(zero?'非负':'正')+'数')};
  const precision=(x,d,k)=>{if(finite(x)&&q(n(x),d)!==n(x))issue(k,`称量精度应为${d}位小数，请确认输入`) };
- const constant=(r,k,i)=>{const [first,second]=dryingPair(r.checks);if(!finite(first)||!finite(second))issue(k,`第${i+1}组须填写两次烘干称量`);else if(!dryingStable(first,second))issue(k,`第${i+1}组两次质量变化超过0.1%，未达恒重`);if(finite(second)&&Math.abs(n(second)-n(r.dry??r.after))>.001)issue(k,`第${i+1}组恒重采用值须与第二次称量一致`);if(!finite(r.interval)||n(r.interval)<3)issue(k,`第${i+1}组两次称量间隔须≥3h`);(r.checks||[]).forEach(x=>precision(x,1,k))};
+ const constant=(r,k,i)=>{const [first,second]=dryingPair(r.checks);if(!finite(first)||!finite(second))issue(k,`第${i+1}组须填写两次烘干称量`);else if(!dryingStable(first,second))issue(k,`第${i+1}组两次质量变化超过0.1%，未达恒重`);if(finite(second)&&Math.abs(n(second)-n(r.dry??r.after))>.001)issue(k,`第${i+1}组恒重采用值须与第二次称量一致`);const hours=parseDurationHours(r.interval);if(!Number.isFinite(hours)||hours<3)issue(k,`第${i+1}组两次称量间隔须≥3h`);(r.checks||[]).forEach(x=>precision(x,1,k))};
  if(!['natural','manufactured'].includes(s.meta.type)||![1,2,3].includes(Number(s.meta.zone))||!['I','II','III'].includes(s.meta.category))issue('sieve','请选择有效的砂种、级配区和类别');
  for(let g=0;g<2;g++){
   const m=n(s.sieve.m[g]),vals=s.sieve.rows.map(r=>n(r[g]));positive(m,'sieve',`第${g+1}组筛前质量`);if(m<500)issue('sieve',`第${g+1}组筛前质量须≥500.0g（默认4.75mm档）`);precision(m,1,'sieve');vals.forEach((v,i)=>{positive(v,'sieve',`${g+1}组${SIZES[i]}筛余`,true);precision(v,1,'sieve')});
@@ -57,10 +58,12 @@ export function generate(base,targets,selection=base.selected,random=Math.random
  const keys=[...new Set(typeof selection==='string'?[selection]:selection)];if(!keys.length||keys.some(k=>!available(base.meta.type).includes(k)))throw Error('请选择适用于当前砂种的参数');validate(targets,keys);
  if(keys.includes('sieve')&&base.meta.category==='I'&&Number(base.meta.zone)!==2)throw Error('Ⅰ类砂按表6.3.4-2须选2区，请先修改级配区或类别');
  const result=clone(base),pick=(a,b)=>a+(b-a)*random();
+ result.timing=clone(base.timing??defaultTiming());
  // Transactional: a failed parameter never replaces any existing record.
  for(const key of keys){let accepted=false;
   for(let trial=0;trial<700;trial++){
    const s=clone(result);
+   let timingEntry=null;
    if(key==='sieve'){
     const target=Number(targets.fm);
     let means;try{means=targets.sieveMode==='passing'?targets.passing.map(v=>100-Number(v)):gradingCurve(s.meta.type,s.meta.zone,target,random)}catch{continue}
@@ -68,13 +71,15 @@ export function generate(base,targets,selection=base.selected,random=Math.random
     s.sieve={m:[],rows:Array.from({length:7},()=>[])};
     for(let g=0;g<2;g++){const m=q(pick(501,525)),total=q(m-pick(.1,1.2));s.sieve.m.push(m);let previous=0;for(let i=0;i<6;i++){const cumulative=q(total*curves[g][i]/100);s.sieve.rows[i][g]=q(cumulative-previous);previous=cumulative}s.sieve.rows[6][g]=q(total-previous)}
    }else if(key==='density'){
-    const pool=[...BOTTLES];for(let i=pool.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}const half=pick(.0005,.008);
-    s.density=[0,1].map((_,g)=>{const dry=q(pick(322,325)),baseline=pool[g],bottle=q(baseline+(Math.floor(random()*5)-2)/10),wanted=Number(targets.density)+(g?half:-half),full=q(dry+bottle-dry/(wanted/water(23)));return {dry,bottle,full,baseline,t:23,checks:dryingReadings(dry,1,325),interval:3}});
+    const pool=[...BOTTLES];for(let i=pool.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}const half=pick(.0005,.008),dryTime=randomDryDuration(random);
+    timingEntry={soak:randomDensitySoakDuration(random),dry:dryTime};
+    s.density=[0,1].map((_,g)=>{const dry=q(pick(322,325)),baseline=pool[g],bottle=q(baseline+(Math.floor(random()*5)-2)/10),wanted=Number(targets.density)+(g?half:-half),full=q(dry+bottle-dry/(wanted/water(23)));return {dry,bottle,full,baseline,t:23,checks:dryingReadings(dry,1,325),interval:dryTime}});
    }else if(key==='bulk'){
     const half=pick(.001,.016);s.bulk=[0,1].map((_,g)=>({cup:.384,volume:1.013,full:q(.384+(Number(targets.bulk)+(g?half:-half))*1.013,3)}));
    }else{
-    const target=Number(targets[key]),cap=TRAINING_DIFF_LIMITS[key],half=Math.min(target,100-target,cap/2)*pick(.1,.92),center=target===0||target===100?target:target+pick(-.018,.018);
-    s[key]=[0,1].map((_,g)=>{const before=q(pick(key==='mud'?400:200,key==='mud'?440:240)),want=Math.max(0,Math.min(100,center+(g?half:-half))),after=q(before*(1-want/100));return {before,after,checks:dryingReadings(after,1,before),interval:3}});
+    const target=Number(targets[key]),cap=TRAINING_DIFF_LIMITS[key],half=Math.min(target,100-target,cap/2)*pick(.1,.92),center=target===0||target===100?target:target+pick(-.018,.018),dryTime=randomDryDuration(random);
+    timingEntry={soak:key==='mud'?randomMudSoakDuration(random):randomClaySoakDuration(random),dry:dryTime};
+    s[key]=[0,1].map((_,g)=>{const before=q(pick(key==='mud'?400:200,key==='mud'?440:240)),want=Math.max(0,Math.min(100,center+(g?half:-half))),after=q(before*(1-want/100));return {before,after,checks:dryingReadings(after,1,before),interval:dryTime}});
    }
    const o=calculate(s);if(o.issues.some(x=>x.type===key))continue;
    if(key==='sieve'){
@@ -86,7 +91,7 @@ export function generate(base,targets,selection=base.selected,random=Math.random
     if(o[key+'Mean']!==Number(targets[key]))continue;
     if((key==='mud'||key==='clay')&&o[key+'Diff']>TRAINING_DIFF_LIMITS[key]+1e-8)continue;
    }
-   result[key]=s[key];accepted=true;break;
+   result[key]=s[key];if(timingEntry)result.timing[key]=timingEntry;accepted=true;break;
   }
   if(!accepted)throw Error(`${LABELS[key]}目标暂不能按当前称量精度及平行差生成，请调整目标${key==='sieve'?'或级配区':''}`);
  }

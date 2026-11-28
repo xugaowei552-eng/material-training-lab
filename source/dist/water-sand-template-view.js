@@ -67,7 +67,7 @@ function washValues(v,s,out,key,start,columns) {
 
 function densityValues(v,s,o,keys) {
   if (keys.includes('density')) {
-    v.E11='24 h'; v.P11='烘干至恒重';
+    v.E11=s.timing?.density?.soak||'22h5min+2h3min'; v.P11=s.timing?.density?.dry||'9h25min';
     s.density.forEach((r,i) => cells(v,14+i,{B:fmt(r.checks[0]),D:fmt(r.checks[1]),G:fmt(r.dry),I:fmt(r.bottle),K:fmt(r.full),N:fmt(r.t1,0),
       P:fmt(r.t2,0),R:fmt(o.density.rows[i].alpha,3),T:fmt(o.density.values[i],0)}));
     v.V14=fmt(o.density.value,0);
@@ -78,11 +78,11 @@ function densityValues(v,s,o,keys) {
     v.V17=Number.isFinite(o.bulk.voids)?fmt(o.bulk.voids,0):'/';
   }
   if (keys.includes('mud')) {
-    v.D22='2 h'; v.P22='烘干至恒重';
+    v.D22=s.timing?.mud?.soak||'2h5min'; v.P22=s.timing?.mud?.dry||'9h18min';
     washValues(v,s,o,'mud',25,['E','I','K','N','P','T']);
   }
   if (keys.includes('clay')) {
-    v.E27='24 h'; v.P27='烘干至恒重';
+    v.E27=s.timing?.clay?.soak||'24h8min'; v.P27=s.timing?.clay?.dry||'9h32min';
     washValues(v,s,o,'clay',30,['E','I','K','N','P','T']);
   }
 }
@@ -127,7 +127,7 @@ export function previewSheets(templates,s,o,keys) {
     }
   }
   if (keys.includes('powder')) add('powder','采用 JTS/T 236—2019 第 6.7.2 条水洗法（培训口径）',v=>{
-    v.D15='105 ± 5 ℃'; v.O15='烘干至恒重';
+    v.D15='105 ± 5 ℃'; v.O15=s.timing?.powder?.dry||'9h28min';
     washValues(v,s,o,'powder',18,['D','H','J','M','O','S']);
     const limit = powderLimit(o.mb.value,s.meta.category);
     v.A28=`模拟培训用。石粉以 400.0 g 水洗试样计算，MB ${fmt(o.mb.value)} g/kg。判定限值 ${fmt(limit)}%，${o.powder.status}。`;

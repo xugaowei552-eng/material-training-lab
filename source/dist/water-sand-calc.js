@@ -1,4 +1,5 @@
-import {clone, dryingPair, dryingReadings, dryingStable, finite, mean, roundEven as round, sieveCurves, sievePairWithinLimit} from './calc.js';
+import {clone, dryingPair, dryingReadings, dryingStable, finite, mean, roundEven as round, sieveCurves, sievePairWithinLimit, defaultTiming, randomDryDuration, randomMudSoakDuration, randomClaySoakDuration, randomDensitySoakDuration} from './calc.js';
+export {defaultTiming};
 
 export const TYPES = {natural:'天然砂', manufactured:'机制砂', mixed:'混合砂'};
 export const LABELS = {sieve:'筛分', density:'表观密度', bulk:'堆积密度', mud:'含泥量', clay:'泥块含量', chloride:'氯离子含量', mb:'亚甲蓝值', powder:'石粉含量'};
@@ -110,7 +111,7 @@ export function sample(type) {
   const meta = {type, basis:type === 'natural' ? 'jts' : 'gb', zone:2, category:'II', engineering:'medium', extraFine:false, totalMud:'',
     org:'试验检测培训中心', project:'水运混凝土用砂模拟培训', part:'新员工练习', sample:'TRAIN-SY-' + ({natural:'TRS',manufactured:'JZS',mixed:'HHS'}[type]),
     record:'SY-TRAIN-0001', date:new Date().toLocaleDateString('sv-SE', {timeZone:'Asia/Shanghai'}), quantity:'25 kg', status:'干燥、洁净'};
-  const state = {meta, selected:available(type), sieve:{groups:[]}, density:[], bulk:[], mud:[massRecord(WASH_MASS,394.4),massRecord(WASH_MASS,395.2)],
+  const state = {meta, selected:available(type), timing:defaultTiming(), sieve:{groups:[]}, density:[], bulk:[], mud:[massRecord(WASH_MASS,394.4),massRecord(WASH_MASS,395.2)],
     clay:[massRecord(CLAY_MASS,199.2),massRecord(CLAY_MASS,198.8)], powder:[massRecord(WASH_MASS,373.6),massRecord(WASH_MASS,375.2)],
     chloride:{concentration:.01, solution:5.2, blank:1.9, mass:CHLORIDE_MASS}, mb:{mass:MB_MASS, steps:mbSteps(24), preDry:10.10, dry:10}};
   const targets = starterTargets(meta);
@@ -335,6 +336,7 @@ function generateOne(key, s, targets, random, attempt) {
 export function generate(base, targets, selected, random=Math.random) {
   if (!selected.length || selected.some(key=>!available(base.meta.type).includes(key))) throw Error('请勾选适用于当前砂种的试验项目。');
   const state = clone(base);
+  state.timing = clone(base.timing ?? defaultTiming());
   for (const key of new Set(selected)) {
     const passing = key==='sieve' && targets.mode==='passing';
     const value = number(targets[key]), decimals = DECIMALS[key];
@@ -372,6 +374,10 @@ export function generate(base, targets, selected, random=Math.random) {
       if (matched) break;
     }
     if (!matched) throw Error(`当前条件无法生成指定的${LABELS[key]}结果，请检查目标${key==='sieve'?'、级配区或试样规格':''}。`);
+    if (key==='density') state.timing.density = {soak:randomDensitySoakDuration(random), dry:randomDryDuration(random)};
+    if (key==='mud') state.timing.mud = {soak:randomMudSoakDuration(random), dry:randomDryDuration(random)};
+    if (key==='clay') state.timing.clay = {soak:randomClaySoakDuration(random), dry:randomDryDuration(random)};
+    if (key==='powder') state.timing.powder = {soak:randomMudSoakDuration(random), dry:randomDryDuration(random)};
   }
   return state;
 }

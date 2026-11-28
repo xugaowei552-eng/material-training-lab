@@ -1,5 +1,5 @@
-import {finite, mean, roundEven, TRAINING_CONSTRAINTS, sieveCurves, sievePairWithinLimit, descendingMasses, dryingPair, dryingReadings, dryingStable, restoreDryingRecords, dryingAdoptedPath} from './calc.js';
-export {restoreDryingRecords, dryingAdoptedPath};
+import {finite, mean, roundEven, TRAINING_CONSTRAINTS, sieveCurves, sievePairWithinLimit, descendingMasses, dryingPair, dryingReadings, dryingStable, restoreDryingRecords, dryingAdoptedPath, defaultTiming, randomDryDuration, randomMudSoakDuration, randomClaySoakDuration, randomDensitySoakDuration} from './calc.js';
+export {restoreDryingRecords, dryingAdoptedPath, defaultTiming};
 
 const q = roundEven;
 export const labels = {
@@ -194,7 +194,7 @@ export function createSample() {
       {needle:48,flake:55},{needle:33,flake:43},{needle:23,flake:17},
       {needle:25,flake:0},{needle:0,flake:0},{needle:0,flake:0}
     ]},
-    timing: {density:{soak:'',dry:''},mud:{soak:'',dry:''},clay:{soak:'',dry:''}},
+    timing: (({density, mud, clay}) => ({density, mud, clay}))(defaultTiming()),
   };
 }
 
@@ -243,6 +243,7 @@ export function defaultTargets(grade) {
 
 export function generate(state, targets, selected, random = Math.random) {
   const next = structuredClone(state);
+  next.timing = structuredClone(state.timing ?? (({density, mud, clay}) => ({density, mud, clay}))(defaultTiming()));
   const grade = state.meta.grade;
   const maximum = nominalMaximum(grade);
   const vary = (lo, hi) => lo + (hi-lo)*random();
@@ -287,6 +288,7 @@ export function generate(state, targets, selected, random = Math.random) {
     if (key === 'density') {
       validateTarget(key,target,1500,4000);
       const delta = random() < .7 ? 10 : 0;
+      next.timing.density = {soak: randomDensitySoakDuration(random), dry: randomDryDuration(random)};
       next.density = [-delta,delta].map(offset => {
         const dry = roundedMass(key,1);
         const basket = q(vary(399.8,400.2),1);
@@ -314,6 +316,8 @@ export function generate(state, targets, selected, random = Math.random) {
       next.needle = {mass, rows};
     } else {
       validateTarget(key,target,0,key === 'crush' ? maximumCrushTarget : 100);
+      if (key === 'mud') next.timing.mud = {soak: randomMudSoakDuration(random), dry: randomDryDuration(random)};
+      if (key === 'clay') next.timing.clay = {soak: randomClaySoakDuration(random), dry: randomDryDuration(random)};
       const step = key === 'crush' ? q(vary(.15,.6),1) : .1;
       const room = Math.min(target, (key === 'crush' ? maximumCrushTarget : 100)-target);
       const delta = Math.min(step,room);

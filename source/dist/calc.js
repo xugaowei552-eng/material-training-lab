@@ -59,9 +59,49 @@ export function dryingAdoptedPath(path){
  const match=/^(density|mud|clay|powder)\.(\d+)\.checks\.1$/.exec(path);
  return match?`${match[1]}.${match[2]}.${DRYING_FIELDS[match[1]]}`:'';
 }
+const randInt=(lo,hi,random=Math.random)=>lo+Math.floor(random()*(hi-lo+1));
+export function formatDuration(totalMinutes){
+ const mins=Math.max(0,Math.round(totalMinutes)),h=Math.floor(mins/60),m=mins%60;
+ return m?`${h}h${m}min`:`${h}h`;
+}
+export function parseDurationHours(value){
+ if(finite(value))return Number(value);
+ if(typeof value!=='string')return NaN;
+ const s=value.trim();
+ if(!s)return NaN;
+ const m=/^(\d+(?:\.\d+)?)\s*h(?:\s*(\d+)\s*min)?$/i.exec(s);
+ if(m)return Number(m[1])+(m[2]?Number(m[2])/60:0);
+ const mins=/^(\d+)\s*min$/i.exec(s);
+ return mins?Number(mins[1])/60:NaN;
+}
+export function formatIntervalDisplay(value){
+ if(typeof value==='string')return value.trim();
+ if(finite(value))return formatDuration(Math.round(Number(value)*60));
+ return '';
+}
+export function syncDryTime(rows,fallback='9h25min'){
+ const vals=(rows||[]).map(r=>formatIntervalDisplay(r?.interval)).filter(Boolean);
+ if(!vals.length)return fallback||'';
+ return vals.every(v=>v===vals[0])?vals[0]:vals.join(' / ');
+}
+export function randomDryDuration(random=Math.random){return formatDuration(randInt(9*60,10*60,random))}
+export function randomMudSoakDuration(random=Math.random){return formatDuration(randInt(2*60,2*60+10,random))}
+export function randomClaySoakDuration(random=Math.random){return formatDuration(randInt(24*60,24*60+15,random))}
+export function randomDensitySoakDuration(random=Math.random){
+ // First part: soaking (~22h), second part: constant-temperature bath (~2h); total 24h2min~24h24min within 24h±0.5h.
+ return `${formatDuration(22*60+randInt(1,12,random))}+${formatDuration(2*60+randInt(1,12,random))}`;
+}
+export function defaultTiming(){
+ return {
+  density:{soak:'22h5min+2h3min',dry:'9h25min'},
+  mud:{soak:'2h5min',dry:'9h18min'},
+  clay:{soak:'24h8min',dry:'9h32min'},
+  powder:{soak:'2h6min',dry:'9h28min'}
+ };
+}
 const num=x=>finite(x)?Number(x):NaN;
 export function water(t){const table={10:.99970,11:.99961,12:.99950,13:.99938,14:.99924,15:.99910,16:.99894,17:.99877,18:.99860,19:.99841,20:.99820,21:.99802,22:.99779,23:.99756,24:.99733,25:.99702,26:.99679,27:.99652,28:.99624,29:.99595,30:.99565};let a=Math.floor(t);if(t<10||t>30||!finite(t))return NaN;return table[a]+(t-a)*((table[a+1]??table[a])-table[a])}
-export const SAMPLE={meta:{org:'试验检测培训中心',project:'31.5 mm 粗集料模拟练习',part:'模拟培训',sample:'TRAIN-JL-0001',record:'JL-TRAIN-0001',name:'碎石',spec:'5～31.5 mm',date:'2026-11-25',sampleDate:'2026-11-24',quantity:'100 kg',status:'洁净、无杂质',category:'II',grade:'5～31.5',max:31.5},sieve:{m:[5554,5710],rows:[[0,0],[0,0],[0,0],[1194,1322],[0,0],[2830,2856],[997,976],[424,455],[104,93]]},density:[{dry:2455.7,wet:1547.3,t1:23,t2:23,checks:[2455.9,2455.7]},{dry:2320,wet:1463.7,t1:23,t2:23,checks:[2320.2,2320]}],mud:[{before:5154,after:5136,checks:[5137,5136]},{before:5120,after:5101,checks:[5102,5101]}],clay:[{before:5217,after:5210,checks:[5211,5210]},{before:5261,after:5257,checks:[5258,5257]}],crush:{cal:2671,size:'9.5～19 mm',loading:'200',rows:[{before:2670,over:2449,under:216},{before:2672,over:2465,under:200}]},needle:{total:3612.4,rows:[{needle:56.2,flake:64.5},{needle:41.7,flake:50.4},{needle:35.9,flake:23.6},{needle:25.3,flake:0},{needle:0,flake:0},{needle:0,flake:0}]}};
+export const SAMPLE={meta:{org:'试验检测培训中心',project:'31.5 mm 粗集料模拟练习',part:'模拟培训',sample:'TRAIN-JL-0001',record:'JL-TRAIN-0001',name:'碎石',spec:'5～31.5 mm',date:'2026-11-25',sampleDate:'2026-11-24',quantity:'100 kg',status:'洁净、无杂质',category:'II',grade:'5～31.5',max:31.5},timing:{density:{soak:'22h5min+2h3min',dry:'9h25min'},mud:{soak:'2h5min',dry:'9h18min'},clay:{soak:'24h8min',dry:'9h32min'}},sieve:{m:[5554,5710],rows:[[0,0],[0,0],[0,0],[1194,1322],[0,0],[2830,2856],[997,976],[424,455],[104,93]]},density:[{dry:2455.7,wet:1547.3,t1:23,t2:23,interval:'9h25min',checks:[2455.9,2455.7]},{dry:2320,wet:1463.7,t1:23,t2:23,interval:'9h25min',checks:[2320.2,2320]}],mud:[{before:5154,after:5136,interval:'9h18min',checks:[5137,5136]},{before:5120,after:5101,interval:'9h18min',checks:[5102,5101]}],clay:[{before:5217,after:5210,interval:'9h32min',checks:[5211,5210]},{before:5261,after:5257,interval:'9h32min',checks:[5258,5257]}],crush:{cal:2671,size:'9.5～19 mm',loading:'200',rows:[{before:2670,over:2449,under:216},{before:2672,over:2465,under:200}]},needle:{total:3612.4,rows:[{needle:56.2,flake:64.5},{needle:41.7,flake:50.4},{needle:35.9,flake:23.6},{needle:25.3,flake:0},{needle:0,flake:0},{needle:0,flake:0}]}};
 export function clone(x){return JSON.parse(JSON.stringify(x))}
 export let METHOD_RULES={sieveMin:{16:1500,19:2000,26.5:4000,31.5:5000,37.5:6500},mudMin:{16:1000,19:3000,26.5:3000,31.5:5000,37.5:5000},clayMin:{16:1000,19:3000,26.5:3000,31.5:5000,37.5:5000},densityMin:{16:1000,19:1000,26.5:1500,31.5:2000,37.5:3000},needleMin:{16:500,19:1000,26.5:1700,31.5:3000,37.5:5000},sieveLoss:.5,mudDiff:.2,clayDiff:1,densityDiff:.02,crushGroups:2};
 export function setRules(r){METHOD_RULES={...METHOD_RULES,...r}}
@@ -76,7 +116,7 @@ export function calculate(s){const sizes=sieveSizes(s);let out={issues:[],sieve:
  out.sieve.rows[g]=vals.map((v,i)=>{const fraction=roundEven(v/total*100,2);cum=roundEven(cum+fraction,2);return {mass:v,fraction,cum:i===sizes.length-1?NaN:cum,pass:i===sizes.length-1?NaN:100-cum}})}
  out.sieve.meanPass=sizes.map((_,i)=>roundEven(mean(out.sieve.rows.map(r=>roundEven(r[i].pass,1))),1));out.sieve.meanCum=out.sieve.meanPass.map(v=>roundEven(100-v,1));let grade=sieveProfile(s.meta).cumulativeRetainedPercentLimits,gradeFailures=[];sizes.forEach((z,i)=>{if(grade[z]){let v=roundEven(out.sieve.meanCum[i],1),[lo,hi]=grade[z];if(!finite(v)||v<lo||v>hi)gradeFailures.push(z)}});const required=sieveProfile(s.meta).defaultSelectedSievesDescending;if(required.some(z=>!sizes.includes(z)))issue('sieve','当前筛组缺少所选粒级的判定筛孔，请重新生成或填写');out.sieveJudgment=out.issues.some(x=>x.type==='sieve'&&x.severity==='error')?'记录待修正':gradeFailures.length?'不符合':'符合';out.sieveFailures=gradeFailures;
  for(const type of ['mud','clay']){s[type].forEach((r,i)=>{need(r.before,type,`第${i+1}组试验前质量`);need(r.after,type,`第${i+1}组恒重`,true);checkMin(num(type==='clay'?(r.prepared??r.before):r.before),type,`第${i+1}组制备试样`);if(type==='clay'&&finite(r.prepared)&&num(r.prepared)<num(r.before))issue(type,`第${i+1}组4.75mm筛上质量不能超过制备质量`);if(num(r.after)>num(r.before))issue(type,`第${i+1}组试验后质量不能大于试验前质量`);out[type].push({value:100*(num(r.before)-num(r.after))/num(r.before)});checkConstant(r,type,i)});summary(out[type],1,type);if(Math.abs(out[type][0].value-out[type][1].value)>METHOD_RULES[type+'Diff']+1e-8)issue(type,`两组差值超过 ${METHOD_RULES[type+'Diff']} 个百分点，应重新试验`)}
- function checkConstant(r,type,i){const [first,second]=dryingPair(r.checks);if(!finite(first)||!finite(second)){issue(type,`第${i+1}组请填写两次烘干称量`);return}if(!finite(r.interval)||num(r.interval)<3)issue(type,`第${i+1}组两次称量间隔须不少于3h`);if(!dryingStable(first,second))issue(type,`第${i+1}组两次称量质量变化超过0.1%，未达恒重`);if(Math.abs(num(second)-num(r.after??r.dry))>.051)issue(type,`第${i+1}组恒重采用值须与第二次称量一致`)}
+ function checkConstant(r,type,i){const [first,second]=dryingPair(r.checks);if(!finite(first)||!finite(second)){issue(type,`第${i+1}组请填写两次烘干称量`);return}const hours=parseDurationHours(r.interval);if(!Number.isFinite(hours)||hours<3)issue(type,`第${i+1}组两次称量间隔须不少于3h`);if(!dryingStable(first,second))issue(type,`第${i+1}组两次称量质量变化超过0.1%，未达恒重`);if(Math.abs(num(second)-num(r.after??r.dry))>.051)issue(type,`第${i+1}组恒重采用值须与第二次称量一致`)}
  s.density.forEach((r,i)=>{need(r.dry,'density',`第${i+1}组烘干质量`);need(r.wet,'density',`第${i+1}组水中质量`);checkMin(num(r.dry),'density',`第${i+1}组`);if(num(r.dry)<=num(r.wet))issue('density',`第${i+1}组烘干质量应大于水中质量`);let t=mean([num(r.t1),num(r.t2)]);if(![21,22,23,24,25].includes(num(r.t1))||![21,22,23,24,25].includes(num(r.t2)))issue('density',`第${i+1}组水温请选21～25℃整数`);if(num(r.t1)!==num(r.t2))issue('density',`第${i+1}组请恒温后采用相同的两次水温，本版不做小数水温插值`);let rho=water(num(r.t1));out.density.push({t,rho,relative:roundEven(num(r.dry)/(num(r.dry)-num(r.wet)),3),value:roundEven(num(r.dry)/(num(r.dry)-num(r.wet)),3)*rho});checkConstant(r,'density',i)});summary(out.density,3,'density');if(Math.abs(out.density[0].relative-out.density[1].relative)>METHOD_RULES.densityDiff+1e-8)issue('density',`两组表观相对密度差超过 ${METHOD_RULES.densityDiff}，应重做`);
  if(s.crush.rows.length!==METHOD_RULES.crushGroups)issue('crush',`当前方法须 ${METHOD_RULES.crushGroups} 次平行试验`);s.crush.rows.forEach((r,i)=>{need(r.before,'crush',`第${i+1}组试验前质量`);if(finite(r.before)&&(num(r.before)<TRAINING_CONSTRAINTS.crushMassMin||num(r.before)>TRAINING_CONSTRAINTS.crushMassMax))issue('crush',`第${i+1}组试验前质量须为2660～2800 g（本次培训设置）`);need(r.over,'crush',`第${i+1}组筛上质量`,true);need(r.under,'crush',`第${i+1}组筛下质量`,true);let loss=(num(r.before)-num(r.over)-num(r.under))/num(r.before)*100;out.crush.push({value:num(r.under)/(num(r.over)+num(r.under))*100,loss});if(loss<-.00001||loss>.5)issue('crush',`第${i+1}组筛后质量不闭合或损耗超出0.5%`)});summary(out.crush,0,'crush');if(s.crush.loading!=='200')out.crushJudgment='方法不适用';if(Math.abs(out.crush[0].value-out.crush[1].value)>mean(out.crush.map(x=>x.value))*.1+1e-8)issue('crush','两次压碎值差超过平均值的10%，应重新试验');if(!finite(s.crush.cal)||s.crush.cal<=0)issue('crush','须填写金属筒标定质量');else s.crush.rows.forEach((r,i)=>{if(Math.abs(r.before-s.crush.cal)>TRAINING_CONSTRAINTS.crushCalibrationTolerance)issue('crush',`第${i+1}组试验前质量与标定质量相差不得超过 ${TRAINING_CONSTRAINTS.crushCalibrationTolerance} g（培训设置）`)});
  need(s.needle.total,'needle','针片状试样总质量');checkMin(num(s.needle.total),'needle','针片状试样');s.needle.rows.forEach((r,i)=>{need(r.needle,'needle',`第${i+1}粒级针状质量`,true);need(r.flake,'needle',`第${i+1}粒级片状质量`,true);out.needle.push(num(r.needle)+num(r.flake))});out.needleTotal=out.needle.reduce((a,b)=>a+b,0);out.needleMean=roundEven(out.needleTotal/num(s.needle.total)*100,1);if(out.needleTotal>num(s.needle.total))issue('needle','针片状总质量不能超过试样总质量');out.needleJudgment=finite(out.needleMean)?out.needleMean<=limit.needle?'符合':'不符合':'待填写';
@@ -120,10 +160,12 @@ function variedRoundedPair(target,allowed,random){
 }
 function generateOnce(base,targets,random,keys){
  const s=clone(base),pick=(lo,hi)=>lo+(hi-lo)*random(),q=(v,n=1)=>roundEven(v,n),int=v=>Math.round(v);
+ s.timing=clone(base.timing??defaultTiming());
  const mass=(type,scale=1)=>Math.ceil(minMass(type,Number(s.meta.max))*scale+pick(50,500));
  if(keys.includes('density')){
-  const rho=water(23),target=Number(targets.density),half=pick(.0005,.008),direction=random()<.5?-1:1;
-  s.density=[0,1].map((_,i)=>{let dry=q(mass('density',1.15)),want=target+(i?direction:-direction)*half,wet=q(dry*(1-rho/want));return {dry,wet,t1:23,t2:23,interval:3,checks:dryingReadings(dry,1)}});
+  const rho=water(23),target=Number(targets.density),half=pick(.0005,.008),direction=random()<.5?-1:1,dryTime=randomDryDuration(random);
+  s.timing.density={soak:randomDensitySoakDuration(random),dry:dryTime};
+  s.density=[0,1].map((_,i)=>{let dry=q(mass('density',1.15)),want=target+(i?direction:-direction)*half,wet=q(dry*(1-rho/want));return {dry,wet,t1:23,t2:23,interval:dryTime,checks:dryingReadings(dry,1)}});
  }
  if(keys.includes('crush')){
   const cal=int(pick(2665,2795)),target=Number(targets.crush);s.crush.cal=cal;
@@ -167,10 +209,11 @@ function generateOnce(base,targets,random,keys){
   }
  }
  for(const type of ['mud','clay'])if(keys.includes(type)){
-  const target=Number(targets[type]),pair=variedRoundedPair(target,METHOD_RULES[type+'Diff'],random);
+  const target=Number(targets[type]),pair=variedRoundedPair(target,METHOD_RULES[type+'Diff'],random),dryTime=randomDryDuration(random);
   // Pull inward before whole-gram quantization to leave room at the repeatability boundary.
   const inward=pair[0]===pair[1]?0:pick(.005,.025);
-  s[type]=[0,1].map((_,i)=>{const before=mass(type),wanted=pair[i]+Math.sign(pair[1-i]-pair[i])*inward,after=int(before*(1-wanted/100));return {before,after,prepared:before,interval:3,checks:dryingReadings(after,0,before)}});
+  s.timing[type]={soak:type==='mud'?randomMudSoakDuration(random):randomClaySoakDuration(random),dry:dryTime};
+  s[type]=[0,1].map((_,i)=>{const before=mass(type),wanted=pair[i]+Math.sign(pair[1-i]-pair[i])*inward,after=int(before*(1-wanted/100));return {before,after,prepared:before,interval:dryTime,checks:dryingReadings(after,0,before)}});
  }
  const c=calculate(s);
  for(const key of keys){
