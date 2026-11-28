@@ -84,9 +84,9 @@ export function syncDryTime(rows,fallback='9h25min'){
  if(!vals.length)return fallback||'';
  return vals.every(v=>v===vals[0])?vals[0]:vals.join(' / ');
 }
-export function randomDryDuration(random=Math.random){return formatDuration(randInt(9*60,10*60,random))}
-export function randomMudSoakDuration(random=Math.random){return formatDuration(randInt(2*60,2*60+10,random))}
-export function randomClaySoakDuration(random=Math.random){return formatDuration(randInt(24*60,24*60+15,random))}
+export function randomDryDuration(random=Math.random){return formatDuration(randInt(9*60+1,10*60-1,random))}
+export function randomMudSoakDuration(random=Math.random){return formatDuration(randInt(2*60+1,2*60+10,random))}
+export function randomClaySoakDuration(random=Math.random){return formatDuration(randInt(24*60+1,24*60+15,random))}
 export function randomDensitySoakDuration(random=Math.random){
  // First part: soaking (~22h), second part: constant-temperature bath (~2h); total 24h2min~24h24min within 24h±0.5h.
  return `${formatDuration(22*60+randInt(1,12,random))}+${formatDuration(2*60+randInt(1,12,random))}`;
