@@ -38,7 +38,7 @@ export function consistencyWater(s){const r=s.consistency.rows.find(r=>finite(r.
 export function syncSettingWater(s){const water=consistencyWater(s);if(Number.isFinite(water))s.setting.water=water;return s}
 export const halfUp=(x,n=1)=>Number.isFinite(x)?Math.floor(x*10**n+.5+1e-9)/10**n:NaN;
 export function roundSoundness(value,waterway){
- return waterway?halfUp(value*2,0)/2:halfUp(value,1);
+ return waterway?q(value*2,0)/2:halfUp(value,1);
 }
 export const viscosityTable=[[8,17.49],[10,17.59],[12,17.68],[14,17.78],[16,17.88],[18,17.98],[20,18.08],[22,18.18],[24,18.28],[26,18.37],[28,18.47],[30,18.57],[32,18.67],[34,18.76]];
 export function viscosity(t){if(!finite(t)||t<8||t>34)return NaN;const i=Math.min(12,Math.floor((Number(t)-8)/2)),[a,x]=viscosityTable[i],[b,y]=viscosityTable[i+1];return x+(Number(t)-a)/(b-a)*(y-x)}
