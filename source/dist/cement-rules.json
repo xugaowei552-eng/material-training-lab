@@ -295,8 +295,8 @@
       "preferredSecondWaterG": 135.0,
       "laterPreferredStepG": 1.0,
       "distanceDecreasePerAddedMlMm": [
-        1,
-        2
+        1.7,
+        2.1
       ],
       "firstDistancePreferredMm": [
         15,
@@ -546,6 +546,7 @@
     },
     "trainingSettings": {
       "source": "userApproved",
+      "maxDiameterDifferenceMm": 5,
       "durationRange": ["5:48.00", "5:59.00"],
       "durationFormat": "分:秒.百分秒",
       "durationResolutionMs": 10
