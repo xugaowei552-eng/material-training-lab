@@ -6,10 +6,14 @@ export const TYPES={PO:'普通硅酸盐水泥 P·O',PI:'硅酸盐水泥 P·Ⅰ',
 export const defaults=type=>['consistency','flow','setting','soundness','density',type==='PO'?'fineness':'blaine'];
 export const CALIBRATION={certificate:'FWZC-2026050024',volume:1.866,density:3.18,surface:360.6,porosity:.500,time:97.8,temperature:20.3,source:'用户提供标样照片；温度按旁注20.3℃录入，可修改'};
 export const TARGETS={consistency:28.4,flow:228,initial:189,final:249,soundness:.8,density:3.13,fineness:8.82,blaine:347};
-export const TRAINING={consistencySlopeMin:1.7,consistencySlopeMax:2.1,flowDiffMax:5,settingStartMin:630,settingStartMax:660,terminalMinimumGap:2,soundnessAMin:10,soundnessCMin:10.5,soundnessCMax:12,soundnessDiffMax:1,densityMass:60,densityTemperature:20,densityInitialMin:.3,densityInitialMax:.9,blaineTemperatureMin:20,blaineTemperatureMax:20.5};
+export const TRAINING={consistencySlopeMin:1.7,consistencySlopeMax:2.1,flowDiffMax:5,mortarCementMin:449.7,mortarCementMax:450.3,mortarSandMin:1348.2,mortarSandMax:1350.3,mortarWater:225,flowStartTime:'0:00.00',flowSpecimen:'1',settingStartMin:630,settingStartMax:660,terminalMinimumGap:2,soundnessAMin:10,soundnessCMin:10.5,soundnessCMax:12,soundnessDiffMax:1,densityMass:60,densityTemperature:20,densityInitialMin:.3,densityInitialMax:.9,blaineTemperatureMin:20,blaineTemperatureMax:20.5};
 export const FIRST_FINAL_INTERVAL=30;
 const INITIAL_ZERO_TO_ONE_INTERVALS=[5,10], PREFERRED_FINAL_GAP_MIN=5, HIGHWAY_BEFORE_ENDPOINT_MAX=8;
 const FLOW_DURATION_MIN=34800, FLOW_DURATION_MAX=35900;
+export function makeMortarMix(random=Math.random){
+ const stepPick=(min,max)=>{const lo=Math.round(min*10),hi=Math.round(max*10);return (lo+Math.floor(random()*(hi-lo+1)))/10};
+ return {cement:stepPick(TRAINING.mortarCementMin,TRAINING.mortarCementMax),sand:stepPick(TRAINING.mortarSandMin,TRAINING.mortarSandMax),water:TRAINING.mortarWater};
+}
 
 function formatFlowDuration(centiseconds){
  const minutes=Math.floor(centiseconds/6000);
@@ -90,9 +94,10 @@ export function settingRows(initial,final,random=Math.random,waterway=false){
  return rows;
 }
 export function sample(type='PO',waterway=false){
- const po=type==='PO',s={meta:{type,grade:po?'42.5':'52.5',org:'试验检测培训中心',project:'水泥模拟培训',part:'新员工练习',sample:'TRAIN-SN-0001',record:'SN-TRAIN-0001',date:'2026-11-25',quantity:'20 kg',status:'干燥、无结块'},selected:defaults(type),calibration:clone(CALIBRATION),consistency:{rows:po?[{mass:500,water:140,bottom:10},{mass:500,water:141,bottom:8},{mass:500,water:142,bottom:6}]:[{mass:500,water:140,bottom:8},{mass:500,water:141,bottom:6}],adjusted:false},flow:{diameters:po?[228.55,226.71]:[236.01,232.91],duration:'5:50.83'},setting:{start:'2026-11-25T10:45',mass:500,water:po?142:141,rows:settingRows(po?189:135,po?249:195,()=>.5)},soundness:{rows:[{id:'1',a:po?10:10.5,c:11,abnormal:false},{id:'2',a:10.5,c:po?11.5:11,abnormal:false}],retest:{enabled:false,rows:[{id:'1',a:10,c:11,abnormal:false},{id:'2',a:10.5,c:11.5,abnormal:false}],cake:'pending'}},density:[{mass:60,v1:.9,v2:20.1,t1:20,t2:20},{mass:60,v1:.8,v2:19.9,t1:20,t2:20}],fineness:{screen:45,coefficient:.84,third:false,rows:[{mass:10,retained:1.07},{mass:10,retained:1.03},{mass:10,retained:1.05}]},blaine:[]};
+ const po=type==='PO',s={meta:{type,grade:po?'42.5':'52.5',org:'试验检测培训中心',project:'水泥模拟培训',part:'新员工练习',sample:'TRAIN-SN-0001',record:'SN-TRAIN-0001',date:'2026-11-25',quantity:'20 kg',status:'干燥、无结块'},selected:defaults(type),calibration:clone(CALIBRATION),consistency:{rows:po?[{mass:500,water:140,bottom:10},{mass:500,water:141,bottom:8},{mass:500,water:142,bottom:6}]:[{mass:500,water:140,bottom:8},{mass:500,water:141,bottom:6}],adjusted:false},flow:{specimen:TRAINING.flowSpecimen,startTime:TRAINING.flowStartTime,cement:450.1,sand:1349.6,water:TRAINING.mortarWater,diameters:po?[228.55,226.71]:[236.01,232.91],duration:'5:50.83'},strengthMix:[{cement:450.0,sand:1349.4,water:TRAINING.mortarWater},{cement:449.9,sand:1349.8,water:TRAINING.mortarWater}],setting:{start:'2026-11-25T10:45',mass:500,water:po?142:141,rows:settingRows(po?189:135,po?249:195,()=>.5)},soundness:{rows:[{id:'1',a:po?10:10.5,c:11,abnormal:false},{id:'2',a:10.5,c:po?11.5:11,abnormal:false}],retest:{enabled:false,rows:[{id:'1',a:10,c:11,abnormal:false},{id:'2',a:10.5,c:11.5,abnormal:false}],cake:'pending'}},density:[{mass:60,v1:.9,v2:20.1,t1:20,t2:20},{mass:60,v1:.8,v2:19.9,t1:20,t2:20}],fineness:{screen:45,coefficient:.84,third:false,rows:[{mass:10,retained:1.07},{mass:10,retained:1.03},{mass:10,retained:1.05}]},blaine:[]};
  if(waterway){
   Object.assign(s.meta,{waterway:true,project:'水运水泥模拟培训',sample:'TRAIN-SY-SN-0001',record:'SY-SN-TRAIN-0001'});
+  delete s.strengthMix;
   s.setting.rows=settingRows(po?215:160,po?275:220,()=>.5,true);
   s.fineness.screen=45;
   s.fineness.rows=[{mass:10,retained:.96},{mass:10,retained:.98},{mass:10,retained:.97}];
@@ -196,12 +201,16 @@ export function generate(base,targets,selection=base.selected,random=Math.random
   let accepted=false;for(let attempt=0;attempt<1800;attempt++){
    if(k==='consistency'){s.consistency=makeConsistency(Number(targets[k]),random);syncSettingWater(s)}
    if(k==='setting'){const water=consistencyWater(s);if(!Number.isFinite(water))throw Error('请先填写或生成成功的标准稠度记录，再生成凝结时间');const minute=TRAINING.settingStartMin+Math.floor(random()*(TRAINING.settingStartMax-TRAINING.settingStartMin+1)),date=s.meta.date||String(s.setting.start).split('T')[0];s.setting={...s.setting,start:`${date}T${String(Math.floor(minute/60)).padStart(2,'0')}:${String(minute%60).padStart(2,'0')}`,mass:500,water,rows:settingRows(Number(targets.initial),Number(targets.final),random,s.meta.waterway)}};
-   if(k==='flow'){const target=Number(targets[k]),d=pick(.2,TRAINING.flowDiffMax/2-.1);s.flow={diameters:[q(target+d+pick(-.15,.15),2),q(target-d+pick(-.15,.15),2)],duration:formatFlowDuration(FLOW_DURATION_MIN+Math.floor(random()*(FLOW_DURATION_MAX-FLOW_DURATION_MIN+1)))}};
+   if(k==='flow'){const target=Number(targets[k]),d=pick(.2,TRAINING.flowDiffMax/2-.1),mix=makeMortarMix(random);s.flow={specimen:TRAINING.flowSpecimen,startTime:TRAINING.flowStartTime,...mix,diameters:[q(target+d+pick(-.15,.15),2),q(target-d+pick(-.15,.15),2)],duration:formatFlowDuration(FLOW_DURATION_MIN+Math.floor(random()*(FLOW_DURATION_MAX-FLOW_DURATION_MIN+1)))}};
    if(k==='soundness')s.soundness=makeSoundness(s.soundness,Number(targets[k]),random,s.meta.waterway);
    if(k==='density')s.density=makeDensity(Number(targets[k]),random);
    if(k==='fineness')s.fineness=makeFineness(s.fineness,Number(targets[k]),random,finenessDecimals(s),s.meta.waterway);
    if(k==='blaine'){const target=Number(targets[k]),cal=s.calibration,half=pick(.2,2.5),density=finite(s.blaine[0]?.density)?Number(s.blaine[0].density):3.13;s.blaine=[0,1].map((_,g)=>{const r={density,porosity:s.meta.type==='PO'?.530:.500,temperature:q(TRAINING.blaineTemperatureMin+Math.floor(random()*6)/10,1)};r.mass=q(r.density*Number(cal.volume)*(1-r.porosity),3);r.time=q((Number(cal.time)*((target+(g?half:-half))/blaineFactor(cal,r))**2)*2,0)/2;return r})};
    const o=calculate(s);if(o.issues.some(x=>x.type===k||x.type==='meta'))continue;if(k==='flow'&&(s.flow.diameters[0]-s.flow.diameters[1]>TRAINING.flowDiffMax+1e-8||s.flow.diameters[0]<s.flow.diameters[1]))continue;if(k==='setting'?(o.initial!==Number(targets.initial)||o.final!==Number(targets.final)):o[k+'Mean']!==Number(targets[k]))continue;accepted=true;break;
   }if(!accepted)throw Error(`${LABELS[k]}目标在当前称量/读数精度或标定参数下不能精确生成，请调整目标。原草稿未改动。`);
- }return s;
+ }
+ if(!s.meta.waterway&&(keys.includes('consistency')||keys.includes('soundness'))){
+  s.strengthMix=[makeMortarMix(random),makeMortarMix(random)];
+ }
+ return s;
 }

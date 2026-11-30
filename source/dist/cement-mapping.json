@@ -46,18 +46,19 @@
       "difference": "P13",
       "capacity": 2
     },
+    "strengthMix": {
+      "rows": [
+        20,
+        21
+      ],
+      "cement": "G",
+      "sand": "K",
+      "water": "O"
+    },
     "excluded": {
       "patTest": [
         "K18",
         "N18"
-      ],
-      "strengthMixCells": [
-        "G20",
-        "K20",
-        "O20",
-        "G21",
-        "K21",
-        "O21"
       ],
       "strengthDateCells": [
         "A26",
@@ -164,10 +165,15 @@
       "capacity": 30
     },
     "flow": {
-      "diameter1": "A34",
-      "diameter2": "E34",
-      "mean": "I34",
-      "duration": "M34"
+      "cement": "C32",
+      "sand": "I32",
+      "water": "O32",
+      "specimen": "A34",
+      "startTime": "C34",
+      "endTime": "F34",
+      "diameter1": "I34",
+      "diameter2": "L34",
+      "mean": "O34"
     },
     "density": {
       "rows": [
@@ -258,10 +264,15 @@
       "capacity": 30
     },
     "flow": {
-      "diameter1": "A32",
-      "diameter2": "E32",
-      "mean": "I32",
-      "duration": "M32"
+      "cement": "C30",
+      "sand": "I30",
+      "water": "O30",
+      "specimen": "A32",
+      "startTime": "C32",
+      "endTime": "F32",
+      "diameter1": "I32",
+      "diameter2": "L32",
+      "mean": "O32"
     },
     "density": {
       "rows": [

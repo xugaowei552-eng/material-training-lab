@@ -546,6 +546,11 @@
     },
     "trainingSettings": {
       "source": "userApproved",
+      "specimenId": "1",
+      "startTime": "0:00.00",
+      "mortarCementMassG": [449.7, 450.3],
+      "mortarSandMassG": [1348.2, 1350.3],
+      "mortarWaterMl": 225,
       "maxDiameterDifferenceMm": 5,
       "durationRange": ["5:48.00", "5:59.00"],
       "durationFormat": "分:秒.百分秒",

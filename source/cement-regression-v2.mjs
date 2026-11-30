@@ -59,7 +59,12 @@ for(const waterway of [false,true])for(const type of ['PO','PI','PII']){
 
 for(const waterway of [false,true]){
  const result=generate(sample('PO',waterway),TARGETS,'flow',random);
- assert.deepEqual(Object.keys(result.flow).sort(),['diameters','duration']);
+ assert.deepEqual(Object.keys(result.flow).sort(),['cement','diameters','duration','sand','specimen','startTime','water']);
+ assert.equal(result.flow.specimen,'1');
+ assert.equal(result.flow.startTime,'0:00.00');
+ assert(result.flow.cement>=449.7&&result.flow.cement<=450.3);
+ assert(result.flow.sand>=1348.2&&result.flow.sand<=1350.3);
+ assert.equal(result.flow.water,225);
  assert.match(result.flow.duration,/^5:(?:4[89]|5[0-9])\.\d{2}$/);
  assert.equal(calculate(result).flowMean,TARGETS.flow);
  for(const duration of ['5:48.00','5:59.00',5.8]){

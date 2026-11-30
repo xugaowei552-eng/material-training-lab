@@ -4,12 +4,18 @@ export {esc,fmt};
 export function clock(start,minutes,full=false,seconds=false){const d=new Date(Date.parse(start)+Number(minutes)*60000);if(!Number.isFinite(d.getTime()))return '—';const h=String(d.getHours()).padStart(2,'0'),m=String(d.getMinutes()).padStart(2,'0');const suffix=seconds?':'+String(d.getSeconds()).padStart(2,'0'):'';return full?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${h}:${m}${suffix}`:`${h}:${m}${suffix}`} 
 export function reading(r,waterway=false){return r.stage==='initial'?fmt(r.bottom):r.ring?(waterway||fmt(r.small)==='—'?'无痕':`无痕 / ${Number(r.small)<=1?'≤1':'>1'} mm`):'有痕'}
 function flowValues(state,result){
- return [
-  fmt(state.flow.diameters[0],2),
-  fmt(state.flow.diameters[1],2),
-  fmt(result.flowMean,0),
-  flowDurationText(state.flow.duration)||'—'
- ];
+ const f=state.flow||{};
+ return {
+  specimen:String(f.specimen??'1'),
+  startTime:String(f.startTime??'0:00.00'),
+  endTime:flowDurationText(f.duration)||'—',
+  cement:fmt(f.cement??450.0,1),
+  sand:fmt(f.sand??1349.5,1),
+  water:fmt(f.water??225,0),
+  diameter1:fmt(f.diameters[0],2),
+  diameter2:fmt(f.diameters[1],2),
+  mean:fmt(result.flowMean,0)
+ };
 }
 function prepareWaterwayTemplates(s,o,templates,keys){
  const groups=[['consistency','fineness'],['density','blaine','setting','soundness','flow']];
@@ -63,8 +69,9 @@ function prepareWaterwayTemplates(s,o,templates,keys){
    });
   }
   if(used.includes('flow')){
-   const [diameter1,diameter2,average,duration]=flowValues(s,o);
-   setRow(40,{A:diameter1,G:diameter2,M:average,S:duration});
+   const f=flowValues(s,o);
+   setRow(38,{E:f.cement,M:f.sand,U:f.water});
+   setRow(40,{A:f.specimen,E:f.startTime,I:f.endTime,M:f.diameter1,Q:f.diameter2,U:f.mean});
   }
   let note='模拟培训用。';
   if(used.includes('setting'))note+='初凝记录距底读数（mm）。终凝记录环形附件是否留痕。';
@@ -83,12 +90,13 @@ export function prepareTemplates(s,o,templates,mapping,keys){
   a.A1='模拟培训原始记录 · 不用于实际检验检测';for(const [name,v]of Object.entries({institution:s.meta.org,project:s.meta.project,use:s.meta.part,sampleInfo:`样品名称：${TYPES[s.meta.type]}　强度等级：${s.meta.grade}　编号：${s.meta.sample}\n数量：${s.meta.quantity}　状态：${s.meta.status}　模拟培训用`,testDate:s.meta.date,environment:'培训条件：20℃；养护20℃/≥90%RH（模拟）',record:s.meta.record,equipment:'培训器具；实际练习编号由填写者录入',basis:[...new Set(used.map(k=>k==='fineness'?'GB/T 1345—2026':k==='density'?'GB/T 208—2014':k==='blaine'?'GB/T 8074—2008':k==='flow'?'GB/T 2419—2005':'GB/T 1346—2024'))].join('；'),judgementBasis:'GB 175—2023；流动度为项目培训要求'}))a[meta[name]]=v;
   if(used.includes('consistency')){s.consistency.rows.slice(0,5).forEach((r,i)=>{const row=14+i;a['A'+row]=fmt(r.mass);a['B'+row]=fmt(r.water);a['C'+row]=fmt(r.bottom,0)});a.F14=fmt(o.consistencyMean)}
   if(used.includes('soundness')){s.soundness.rows.forEach((r,i)=>{const row=i?15:13;a['H'+row]=r.id;a['I'+row]=r.abnormal?'是':'否';a['K'+row]=fmt(r.a);a['L'+row]=fmt(r.c);a['M'+row]=fmt(o.soundness.values[i])});a.N13=fmt(o.soundnessMean);a.P13=fmt(o.soundness.diff)}
+  if(t.id==='cementCommon'&&map.strengthMix){const m=map.strengthMix,mix=Array.isArray(s.strengthMix)&&s.strengthMix.length===2?s.strengthMix:[{cement:450.0,sand:1349.4,water:225},{cement:449.9,sand:1349.8,water:225}];mix.forEach((r,i)=>{const row=m.rows[i];a[m.cement+row]=fmt(r.cement,1);a[m.sand+row]=fmt(r.sand,1);a[m.water+row]=fmt(r.water,0)})}
   if(used.includes('fineness')){a.A11=`水泥细度试验 · ${s.fineness.screen}μm负压筛`;for(let g=0;g<2;g++){const r=s.fineness.rows[g],row=13+g;a['A'+row]=g+1;a['B'+row]=fmt(r.mass,2);a['D'+row]=fmt(r.retained,2);a['G'+row]=fmt(o.fineness[g].value,2);a['L'+row]=fmt(o.fineness[g].corrected,2)}a.J13=fmt(s.fineness.coefficient,2);a.O13=fmt(o.finenessMean,2);a.D15='培训环境：湿度≤50%';a.M15='2';a.N15='/';a.O15='/'}
   if(used.includes('blaine')){const c=s.calibration;for(const [col,v,d]of [['B',c.density,2],['C',c.volume,3],['E',c.porosity,3],['G',q(c.density*c.volume*(1-c.porosity),3),3],['I',c.temperature,1],['J',c.time,1],['L',viscosity(c.temperature),3],['N',c.surface*10,0]])a[col+14]=fmt(v,d);for(let g=0;g<2;g++){const row=g+15,r=s.blaine[g];for(const [col,v,d]of [['B',r.density,2],['C',c.volume,3],['E',r.porosity,3],['G',r.mass,3],['I',r.temperature,1],['J',r.time,1],['L',o.blaine[g].viscosity,3],['N',o.blaine[g].value*10,0]])a[col+row]=fmt(v,d)}a.P15=fmt(o.blaineMean*10,0);a.D17='培训环境：湿度≤50%'}
   if(used.includes('setting')){const m=map.setting;a[m.start]=clock(s.setting.start,0,true);a[m.mass]=fmt(s.setting.mass);a[m.water]=fmt(s.setting.water);s.setting.rows.slice(0,30).forEach((r,i)=>{const row=m.rows[i%10],cols=m.columnGroups[Math.floor(i/10)];a[cols.sequence+row]=i+1;a[cols.time+row]=clock(s.setting.start,r.minute);a[cols.reading+row]=reading(r)});a[m.initial]=fmt(o.initial,0);a[m.final]=fmt(o.final,0)}
   if(used.includes('flow')){
-   const m=map.flow,[diameter1,diameter2,average,duration]=flowValues(s,o);
-   Object.assign(a,{[m.diameter1]:diameter1,[m.diameter2]:diameter2,[m.mean]:average,[m.duration]:duration});
+   const m=map.flow,f=flowValues(s,o);
+   Object.assign(a,{[m.cement]:f.cement,[m.sand]:f.sand,[m.water]:f.water,[m.specimen]:f.specimen,[m.startTime]:f.startTime,[m.endTime]:f.endTime,[m.diameter1]:f.diameter1,[m.diameter2]:f.diameter2,[m.mean]:f.mean});
   }
   if(used.includes('density')){const m=map.density;for(let g=0;g<2;g++){const row=m.rows[g],r=s.density[g];a[m.specimen+row]='D-0'+(g+1);for(const [col,v,d]of [[m.liquidVolume,r.v1,1],[m.totalVolume,r.v2,1],[m.temperature1,r.t1,1],[m.temperature2,r.t2,1],[m.mass,r.mass,2],[m.density,o.density[g].value,2]])a[col+row]=fmt(v,d)}a[m.mean]=fmt(o.densityMean,2)}
   let note='模拟培训用；仅填'+used.map(k=>LABELS[k]).join('、')+'。';if(used.includes('setting'))note+=`初凝记录距底读数（mm）。终凝记录环形附件痕迹及无痕时小端针沉深是否超过1 mm。共${s.setting.rows.length}条${s.setting.rows.length>30?'，余项见续页':''}。`;if(used.includes('fineness')&&s.fineness.third)note+=`三次结果采用第${o.finenessPair.map(i=>i+1).join('、')}次，见续页。`;if(used.includes('blaine'))note+=`标样证书${s.calibration.certificate}；360.6m²/kg=3606cm²/g。`;if(used.includes('soundness'))note+=`首次判定：${o.soundnessJudgment}。`;a[map.remark]=note;a[map.signatures]='检测：培训练习　记录：/　复核：/　日期：'+s.meta.date;
