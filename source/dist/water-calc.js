@@ -140,18 +140,13 @@ export function calculate(state) {
         issues.push(`第 ${i+1} 组请核对试验前后质量`);
         return NaN;
       }
-      if (key === 'clay' && finite(r.before) && n(r.before) < n(before)) {
-        issues.push(`第 ${i+1} 组 5.0 mm 筛余量超过试验前烘干质量`);
-      }
       return massLoss(before, r.after);
     });
     if (key !== 'crush') {
       const minimum = specimenMinimum(key, maximum);
-      const preparationMasses = state[key].map(r => n(key === 'clay' && !finite(r.before) ? r.retained : r.before));
+      const preparationMasses = state[key].map(r => n(key === 'clay' ? r.retained : r.before));
       if (preparationMasses.every(m => isMass(m)) && preparationMasses[0] + preparationMasses[1] < minimum) {
-        const missingClayMass = key === 'clay' && state.clay.some(r => !finite(r.before));
-        issues.push(missingClayMass ? `请补填试验前烘干质量，核对两份合计是否达到 ${minimum} g`
-          : `两份试样的合计制备质量低于表 7.7.2 的 ${minimum} g`);
+        issues.push(`两份试样的合计质量低于表 7.7.2 的 ${minimum} g`);
       }
     }
     const singles = measurements.map(value => roundedResult(key, value));
@@ -332,7 +327,7 @@ export function generate(state, targets, selected, random = Math.random) {
         const roundLoss = key === 'mud' && offset !== 0 ? (offset > 0 ? Math.floor : Math.ceil) : Math.round;
         const loss = roundLoss(idealLoss);
         const after = mass - (key === 'crush' ? Math.min(loss,Math.floor(mass * maximumCrushTarget / 100)) : loss);
-        if (key === 'clay') return {before:mass+Math.floor(vary(5,31)),retained:mass,after,checks:dryingReadings(after,0,mass)};
+        if (key === 'clay') return {before:'',retained:mass,after,checks:dryingReadings(after,0,mass)};
         return key === 'mud' ? {before:mass,after,checks:dryingReadings(after,0,mass)} : {before:mass,after};
       });
     }

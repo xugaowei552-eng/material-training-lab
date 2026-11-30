@@ -50,7 +50,7 @@ function fillWash(cells, state, result, selected) {
     cells['B'+start] = state.meta.grade;
     state[key].forEach(({before,retained,after,checks},i) => {
       const row = start+i;
-      cells['C'+row] = shown(before);
+      cells['C'+row] = clay ? '/' : shown(before);
       if (clay) cells['F'+row] = shown(retained);
       const columns = clay ? ['J','K','N'] : ['F','I','M'];
       [checks[0],checks[1],after].forEach((v,j) => cells[columns[j]+row] = shown(v));

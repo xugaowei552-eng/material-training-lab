@@ -141,10 +141,10 @@ function parallelRecord(key) {
     return times(key) + '<p class="fine-note">两次称量达到恒重后，采用第二次的质量。</p>' + table(['组别','第一次 (g)','第二次 (g)',...fields.map(([,label])=>label),resultLabel,'平均值 (kg/m³)'],
       state.density.map((_,i) => row([i+1,...dryChecks(i),...fields.map(([field,label,d])=>num(`density.${i}.${field}`,`第 ${i+1} 组 ${label}`,d)),...resultCells(i)])));
   }
-  return times(key) + '<p class="fine-note">两次称量达到恒重后，采用第二次的质量。</p>' + table(['组别','试验前烘干质量 (g)',...(key==='clay'?['5.0 mm 筛余 (g)']:[]),
+  return times(key) + '<p class="fine-note">两次称量达到恒重后，采用第二次的质量。</p>' + table(['组别',key==='clay'?'5.0 mm 筛余 (g)':'试验前烘干质量 (g)',
     '第一次 (g)','第二次 (g)','恒重 (g)',resultLabel,'平均值 (%)'],
-    state[key].map((_,i) => row([i+1,num(`${key}.${i}.before`,`第 ${i+1} 组试验前烘干质量`),
-      ...(key==='clay'?[num(`clay.${i}.retained`,`第 ${i+1} 组 5.0 mm 筛余`)]:[]),
+    state[key].map((_,i) => row([i+1,
+      key==='clay'?num(`clay.${i}.retained`,`第 ${i+1} 组 5.0 mm 筛余`):num(`mud.${i}.before`,`第 ${i+1} 组试验前烘干质量`),
       ...dryChecks(i),num(`${key}.${i}.after`,`第 ${i+1} 组恒重`),...resultCells(i)])));
 }
 
