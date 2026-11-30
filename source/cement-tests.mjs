@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';import fs from 'node:fs';
 import {sample,calculate,generate,TARGETS,CALIBRATION,defaults,LABELS,clone,q,viscosity,blaineFactor,halfUp} from './dist/cement-calc.js';
-import {prepareTemplates,sheets,clock} from './dist/cement-template-view.js';
+import {prepareTemplates,sheets,clock,reading,fmt} from './dist/cement-template-view.js';
 let seed=20261125;const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296},clean=(s,keys=s.selected)=>{const o=calculate(s);assert.deepEqual(o.issues.filter(x=>keys.includes(x.type)||x.type==='meta'),[]);return o};
 const po=sample(),pii=sample('PII'),p=clean(po),i=clean(pii);
 assert.equal(p.consistencyMean,28.4);assert.equal(i.consistencyMean,28.2);assert.equal(p.flowMean,228);assert.equal(i.flowMean,234);assert.equal(p.initial,189);assert.equal(p.final,249);assert.equal(i.initial,135);assert.equal(i.final,195);assert.equal(i.densityMean,3.13);assert.deepEqual(i.density.map(r=>r.value),[3.12,3.14]);assert.equal(p.finenessMean,8.82);assert.deepEqual(p.fineness.map(x=>x.corrected),[8.99,8.65]);assert.equal(p.soundnessMean,1);assert.equal(i.soundnessMean,.5);
@@ -32,4 +32,6 @@ const templates=JSON.parse(fs.readFileSync('dist/cement-templates.json')),mappin
 items=prepareTemplates(pii,i,templates,mapping,['blaine']);assert.equal(items.length,1);let b=items[0].values;assert.equal(b.C14,'1.866');assert.equal(b.B14,'3.18');assert.equal(b.G14,'2.967');assert.equal(b.N14,'3606');assert.equal(b.J14,'97.8');assert.equal(b.A20,'/');assert.equal(b.P15,'3470');
 items=prepareTemplates(po,p,templates,mapping,['density']);assert.equal(items.length,1);assert.equal(items[0].values.O13,'/');assert.equal(items[0].values.P35,'3.13');
 s=generate(sample(),{...TARGETS,initial:189,final:800},'setting',random);s.setting.start='2026-11-25T10:45';o=clean(s,['setting']);assert(s.setting.rows.length>30);const html=sheets(s,o,templates,mapping,['setting']);assert(html.includes('凝结时间原始记录续页'));assert(html.includes(clock(s.setting.start,800,true)));assert(!html.includes('undefined'));assert(!html.includes('NaN'));assert(!html.includes('嘉兴市世纪交通'));assert.equal(clock('2026-11-25T23:50',20,true),'2026-11-26 00:10');
+assert.equal(reading({stage:'initial',bottom:0}),'0');assert.equal(reading({stage:'initial',bottom:3},true),'3');assert.equal(physical.F18,'0');assert.equal(fmt(.25,1),'0.2');assert.equal(fmt(.75,1),'0.8');assert.equal(fmt(1.005,2),'1.00');assert.equal(fmt(1.015,2),'1.02');
+s=sample();s.setting.rows[0].bottom=1.5;assert(calculate(s).issues.some(x=>x.type==='setting'&&/步长/.test(x.msg)));
 console.log(`Passed cement calculations: ${cases} generated cases, PDF expectations, certificate factors/units, rounding, grading defaults, repeat confirmation, retests, isolation, and original-template overflow/precision.`);

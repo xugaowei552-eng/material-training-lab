@@ -1,6 +1,6 @@
 import {SIZES,LABELS,q,syncDryTime} from './fine-calc.js';
 export const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-export const fmt=(v,d=1)=>Number.isFinite(Number(v))&&v!==''&&v!==null&&v!==undefined?Number(v).toFixed(d):'—';
+export const fmt=(v,d=1)=>Number.isFinite(Number(v))&&v!==''&&v!==null&&v!==undefined?q(Number(v),d).toFixed(d):'—';
 export function templateValues(s,o,templates,keys){
  const maps=templates.map(t=>Object.fromEntries(t.cells.filter(c=>(c.value==null||c.value==='')&&c.r>=4&&c.r<=(t.id==='fineSieve'?39:t.id==='fineDensity'?34:33)).map(c=>[c.ref,'/']))),[a,b,c]=maps,m=s.meta;
  const name=m.type==='natural'?'天然砂':'机制砂',info=`样品名称：${name}　样品规格：0～4.75mm　样品编号：${m.sample}\n样品数量：${m.quantity}　样品状态：${m.status}　模拟培训用`;

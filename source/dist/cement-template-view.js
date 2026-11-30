@@ -2,7 +2,7 @@ import {esc,fmt,renderTemplate} from './fine-template-view.js?v=2';
 import {TYPES,LABELS,q,viscosity,finenessDecimals,flowDurationText} from './cement-calc.js?v=8';
 export {esc,fmt};
 export function clock(start,minutes,full=false,seconds=false){const d=new Date(Date.parse(start)+Number(minutes)*60000);if(!Number.isFinite(d.getTime()))return '—';const h=String(d.getHours()).padStart(2,'0'),m=String(d.getMinutes()).padStart(2,'0');const suffix=seconds?':'+String(d.getSeconds()).padStart(2,'0'):'';return full?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${h}:${m}${suffix}`:`${h}:${m}${suffix}`} 
-export function reading(r,waterway=false){return r.stage==='initial'?fmt(r.bottom):r.ring?(waterway||fmt(r.small)==='—'?'无痕':`无痕 / ${Number(r.small)<=1?'≤1':'>1'} mm`):'有痕'}
+export function reading(r,waterway=false){return r.stage==='initial'?fmt(r.bottom,0):r.ring?(waterway||fmt(r.small)==='—'?'无痕':`无痕 / ${Number(r.small)<=1?'≤1':'>1'} mm`):'有痕'}
 function flowValues(state,result){
  const f=state.flow||{};
  return {

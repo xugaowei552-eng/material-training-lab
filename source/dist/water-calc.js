@@ -105,7 +105,7 @@ export function calculate(state) {
       const cumulative = Math.min(100, q(tenths / 10, 0));
       return i === sieves.length ? {retained} : {retained, fraction, cumulative, passing: 100 - cumulative};
     });
-    return {before, total, loss, lossPercent: loss / before * 100, rows};
+    return {before, total, loss, lossPercent: q(loss / before * 100, 2), rows};
   });
   const meanCum = sieves.map(([,lo,hi], i) => {
     const value = q(mean(groups.map(group => group.rows[i].cumulative)), 0);
