@@ -220,9 +220,7 @@
       "mean": "O13",
       "humidity": "D15",
       "sievingTimeCells": [
-        "M15",
-        "N15",
-        "O15"
+        "M15"
       ],
       "capacity": 2
     },
