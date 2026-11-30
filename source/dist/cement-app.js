@@ -26,6 +26,7 @@ function updateFlowRecord(draft){
  const {diameters,duration}=draft.state.flow;
  draft.state.flow={diameters,duration:flowDurationText(duration)};
  delete draft.state.projectFlowMin;
+ for(const group of [draft.state.soundness?.rows,draft.state.soundness?.retest?.rows])group?.forEach((r,i)=>{if(r&&/^[LR]-0[12]$/.test(String(r.id||'')))r.id=String(i+1)});
  if(waterway&&draft.targets.soundness!==''&&draft.targets.soundness!=null)draft.targets.soundness=roundSoundness(Number(draft.targets.soundness),true);
  return draft;
 }
