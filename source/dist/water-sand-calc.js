@@ -179,7 +179,7 @@ function inspectBulk(s,out,issue) {
     if (!(full>CUP)) issue('bulk',`第${i+1}组筒加砂质量应大于空筒质量。`);
     return 1000*(full-CUP)/VOLUME;
   });
-  const values = raw.map(v => round(v,0)), value = nearestTen(mean(raw));
+  const values = raw.map(nearestTen), value = nearestTen(mean(values));
   const voids = !out.issues.some(x=>x.key==='density') && out.density.value>value ? round((1-value/out.density.value)*100,0) : NaN;
   out.bulk = {values,value,voids,status:s.meta.basis === 'gb' && !s.meta.extraFine ? value>=1400?'符合':'不符合' : '按项目要求判定'};
 }
