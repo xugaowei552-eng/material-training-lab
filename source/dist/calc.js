@@ -1,7 +1,7 @@
 import {GRADES,sieveSizes,sieveProfile,defaultSieveTargets} from './sieve-profiles.js';
 export {GRADES,sieveSizes,sieveProfile,defaultSieveTargets};
 export const SIEVES=[37.5,31.5,26.5,19,16,9.5,4.75,2.36,'底'];
-export const TRAINING_CONSTRAINTS={crushMassMin:2660,crushMassMax:2800,crushCalibrationTolerance:2,sieveLossMaxG:5,needleNonzeroMin:14};
+export const TRAINING_CONSTRAINTS={crushMassMin:2660,crushMassMax:2800,crushCalibrationTolerance:2,sieveLossMaxG:5,needleNonzeroMin:14,clayDiffMax:.1};
 export const LIMITS={I:{mud:.5,clay:0,crush:10,needle:5,density:2.6},II:{mud:1,clay:.2,crush:20,needle:10,density:2.6},III:{mud:1.5,clay:.5,crush:30,needle:15,density:2.6}};
 // Decimal half-even rounding; quotient operates on exact scaled integer input masses.
 export function roundEven(x,n=1){if(!Number.isFinite(x))return NaN;let p=10**n,a=Math.abs(x)*p,i=Math.floor(a),f=a-i;return Math.sign(x)*(Math.abs(f-.5)<1e-8?(i%2?i+1:i):Math.round(a))/p}
@@ -209,7 +209,7 @@ function generateOnce(base,targets,random,keys){
   }
  }
  for(const type of ['mud','clay'])if(keys.includes(type)){
-  const target=Number(targets[type]),pair=variedRoundedPair(target,METHOD_RULES[type+'Diff'],random),dryTime=randomDryDuration(random);
+  const target=Number(targets[type]),maxDiff=type==='clay'?Math.min(METHOD_RULES.clayDiff,TRAINING_CONSTRAINTS.clayDiffMax):METHOD_RULES[type+'Diff'],pair=variedRoundedPair(target,maxDiff,random),dryTime=randomDryDuration(random);
   // Pull inward before whole-gram quantization to leave room at the repeatability boundary.
   const inward=pair[0]===pair[1]?0:pick(.005,.025);
   s.timing[type]={soak:type==='mud'?randomMudSoakDuration(random):randomClaySoakDuration(random),dry:dryTime};
@@ -226,7 +226,10 @@ function generateOnce(base,targets,random,keys){
  }
  if(keys.includes('needle')&&s.needle.rows.some((r,i)=>i>=4?r.needle!==0||r.flake!==0:r.needle+r.flake>0&&(i<2?r.flake<=r.needle:r.needle<=r.flake)))throw Error('针片状质量分配未满足当前培训设置');
  if(keys.includes('needle')&&s.needle.rows.some(r=>[r.needle,r.flake].some(v=>v>0&&v<TRAINING_CONSTRAINTS.needleNonzeroMin)))throw Error('针片状非零称量须不小于14g');
- for(const type of ['mud','clay','crush'])if(keys.includes(type)&&c[type+'ParallelDiff']>c[type+'ParallelLimit']+1e-8)throw Error('显示单值的平行差超出允许范围，重新匹配');
+ for(const type of ['mud','clay','crush']){
+  const limit=type==='clay'?Math.min(c.clayParallelLimit,TRAINING_CONSTRAINTS.clayDiffMax):c[type+'ParallelLimit'];
+  if(keys.includes(type)&&(c[type+'ParallelDiff']>limit+1e-8||(type==='clay'&&Math.abs(c.clay[0].value-c.clay[1].value)>limit+1e-8)))throw Error('显示单值的平行差超出允许范围，重新匹配');
+ }
  const errors=c.issues.filter(x=>keys.includes(x.type)&&x.severity==='error');
  if(errors.length)throw Error(errors[0].msg);
  return s;
